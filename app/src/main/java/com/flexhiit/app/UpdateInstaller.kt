@@ -1,4 +1,4 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 import android.app.DownloadManager
 import android.content.Context
@@ -20,7 +20,7 @@ import java.io.File
 import java.security.MessageDigest
 
 /**
- * In-app update flow for FlexHITT: silently checks the manifest on launch, shows the update
+ * In-app update flow for FlexHIIT: silently checks the manifest on launch, shows the update
  * dialog, downloads the APK with the system [DownloadManager] (with an in-dialog progress bar),
  * verifies its SHA-256 and hands it to the system package installer through a [FileProvider].
  *
@@ -117,7 +117,7 @@ object UpdateInstaller {
         val urlFileName = runCatching { Uri.parse(info.apkUrl).lastPathSegment }
             .getOrNull()?.substringBefore('?')
         val apkName = urlFileName?.takeIf { it.endsWith(".apk", ignoreCase = true) }
-            ?: "FlexHITT-${info.versionName}.apk"
+            ?: "FlexHIIT-${info.versionName}.apk"
         val updatesDir = File(activity.getExternalFilesDir(null), "updates").apply { mkdirs() }
         val apkFile = File(updatesDir, apkName)
         if (apkFile.exists()) apkFile.delete()

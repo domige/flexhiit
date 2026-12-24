@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Application manifest for FlexHITT. Declares activities, foreground timer/floating-ball
+  Application manifest for FlexHIIT. Declares activities, foreground timer/floating-ball
   services and the permissions they need. Author: Nancy Deng
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -99,9 +99,9 @@
             android:excludeFromRecents="true"
             android:noHistory="true">
             <intent-filter>
-                <action android:name="com.flexhitt.app.OPEN_FLOAT" />
-                <action android:name="com.flexhitt.app.OPEN_WORKOUT_FLOAT" />
-                <action android:name="com.flexhitt.app.OPEN_COUNTDOWN_FLOAT" />
+                <action android:name="com.flexhiit.app.OPEN_FLOAT" />
+                <action android:name="com.flexhiit.app.OPEN_WORKOUT_FLOAT" />
+                <action android:name="com.flexhiit.app.OPEN_COUNTDOWN_FLOAT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

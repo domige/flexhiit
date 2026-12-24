@@ -1,4 +1,4 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 import android.app.Activity
 import android.content.ClipData
@@ -84,7 +84,7 @@ class CrashActivity : Activity() {
             setOnClickListener {
                 val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                 if (cm != null) {
-                    cm.setPrimaryClip(ClipData.newPlainText("FlexHITT crash log", log))
+                    cm.setPrimaryClip(ClipData.newPlainText("FlexHIIT crash log", log))
                     Toast.makeText(this@CrashActivity, R.string.crash_copied, Toast.LENGTH_LONG).show()
                 } else {
                     Toast.makeText(this@CrashActivity, R.string.crash_clipboard_unavailable, Toast.LENGTH_SHORT).show()

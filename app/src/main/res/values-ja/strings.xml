@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Japanese user-facing strings for FlexHITT.
+  Japanese user-facing strings for FlexHIIT.
   Every key in this file must also exist in values/strings.xml and values-en/strings.xml.
   Author: Nancy Deng
 -->
 <resources>
-    <string name="app_name">FlexHITT</string>
+    <string name="app_name">FlexHIIT</string>
 
     <!-- Common -->
     <string name="common_bg_description">背景</string>
@@ -98,7 +98,7 @@
     <string name="settings_update_found_header">新バージョン v%1$s（code %2$d）があります</string>
     <string name="settings_update_notes_fallback">パフォーマンスの改善と不具合の修正。</string>
     <string name="settings_update_download_hint">「今すぐ更新」をタップするとアプリ内で APK をダウンロードし、SHA-256 検証後にシステムのインストーラーが自動で開いて上書きインストールされます。</string>
-    <string name="settings_update_title">🚀 FlexHITT の新バージョン</string>
+    <string name="settings_update_title">🚀 FlexHIIT の新バージョン</string>
     <string name="settings_go_download">今すぐ更新</string>
 
     <!-- In-app download / install progress -->
@@ -114,7 +114,7 @@
     <string name="update_install_launch_failed">インストーラーを開けませんでした。「ファイル → ダウンロード」から APK をタップして手動でインストールしてください。</string>
     <string name="update_sha_mismatch">パッケージが破損しているかチェックサムが一致しません。安全のためインストールを中止しました。もう一度更新してください。</string>
     <string name="update_need_permission_title">インストール権限が必要です</string>
-    <string name="update_need_permission_message">システム設定で FlexHITT による提供元不明アプリのインストールを許可し、戻ってから「今すぐ更新」をもう一度タップしてください。</string>
+    <string name="update_need_permission_message">システム設定で FlexHIIT による提供元不明アプリのインストールを許可し、戻ってから「今すぐ更新」をもう一度タップしてください。</string>
     <string name="settings_download_open_failed">ダウンロードリンクを開けません：%1$s</string>
 
     <!-- Plan editor screen -->
@@ -200,7 +200,7 @@
     <string name="channel_timer_name">トレーニング計時</string>
     <string name="channel_timer_desc">トレーニングタイマーの前台通知</string>
     <string name="timer_notification_name">%1$s のトレーニングタイマー</string>
-    <string name="timer_notification_name_generic">FlexHITT トレーニングタイマー</string>
+    <string name="timer_notification_name_generic">FlexHIIT トレーニングタイマー</string>
     <string name="notif_preparing">準備中…</string>
     <string name="notif_group_preparing">第%1$d/%2$d組 準備開始</string>
     <string name="notif_group_resting">第%1$d組終了、休憩中</string>
@@ -216,7 +216,7 @@
     <string name="channel_workout_ball_name">ワークアウトフローティングボール</string>
     <string name="channel_workout_ball_desc">トレーニング計時フローティングボールの常駐通知</string>
     <string name="notif_workout_ball_running">ワークアウトフローティングボール実行中</string>
-    <string name="notif_open_app">タップして FlexHITT を開く</string>
+    <string name="notif_open_app">タップして FlexHIIT を開く</string>
 
     <string name="channel_countdown_ball_name">カウントダウンフローティングボール</string>
     <string name="channel_countdown_ball_desc">目標時刻カウントダウンフローティングボールの常駐通知</string>

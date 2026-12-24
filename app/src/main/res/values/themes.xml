@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Themes and reusable styles for FlexHITT. The whole UI is dark by design, so the
+  Themes and reusable styles for FlexHIIT. The whole UI is dark by design, so the
   Dark Material3 parent is fixed to avoid DayNight assigning dark text to our forced
   dark backgrounds in light mode. Author: Nancy Deng
 -->
@@ -34,7 +34,7 @@
     </style>
 
     <!-- Home FAB: modern sporty rounded square -->
-    <style name="ShapeAppearance.FlexHitt.Fab" parent="">
+    <style name="ShapeAppearance.FlexHiit.Fab" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">18dp</item>
     </style>

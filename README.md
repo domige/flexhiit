@@ -1,7 +1,7 @@
-# FlexHITT — Workout & HIIT Timer for Android
+# FlexHIIT — Workout & HIIT Timer for Android
 
 A modern, dark-themed native Android interval timer for HIIT, circuit training
-and daily workout plans. FlexHITT combines a multi-set training timer with
+and daily workout plans. FlexHIIT combines a multi-set training timer with
 synchronized voice coaching, two independent floating balls (a workout
 controller and a target-time countdown), plan management with drag sorting and
 swipe-to-delete, a training-history view, and full **Chinese / English /
@@ -10,7 +10,7 @@ Japanese** localization for both the UI and the text-to-speech coaching.
 - **Author:** Nancy Deng
 - **License:** MIT (see [LICENSE](./LICENSE))
 - **Language:** Kotlin, Android SDK 34, min SDK 24 (Android 7.0)
-- **Package:** `com.flexhitt.app`
+- **Package:** `com.flexhiit.app`
 
 ---
 
@@ -175,7 +175,7 @@ FlexHIIT/
     ├── build.gradle             # Android module config (SDK 34, Compose-free)
     └── src/main/
         ├── AndroidManifest.xml
-        ├── java/com/flexhitt/app/   # 14 Kotlin source files
+        ├── java/com/flexhiit/app/   # 14 Kotlin source files
         └── res/
             ├── layout/          # Activities, list items, floating ball
             ├── values/          # Default strings (Simplified Chinese fallback), colors, themes
@@ -278,7 +278,7 @@ the open-source tree — replace it with your own). The manifest schema is:
 {
   "versionCode": 7,
   "versionName": "1.6",
-  "apkUrl": "https://<your-host>/FlexHITT-1.6.apk",
+  "apkUrl": "https://<your-host>/FlexHIIT-1.6.apk",
   "downloadPage": "https://<your-host>/download.html",
   "sizeBytes": 7520111,
   "sha256": "<apk-sha-256-hex>",
@@ -287,7 +287,7 @@ the open-source tree — replace it with your own). The manifest schema is:
 }
 ```
 
-If you fork FlexHITT, change `MANIFEST_URL` in `UpdateChecker.kt` to your own
+If you fork FlexHIIT, change `MANIFEST_URL` in `UpdateChecker.kt` to your own
 host and publish the APK plus this manifest at that location. The update
 dialog downloads and verifies the APK itself, and offers to open
 `downloadPage` (or `apkUrl` when no page is set) as a fallback.

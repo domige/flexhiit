@@ -1,4 +1,4 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 import android.content.Context
 import org.json.JSONObject
@@ -6,14 +6,14 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * Online version checker for FlexHITT.
+ * Online version checker for FlexHIIT.
  *
  * Self-host your release manifest and set [MANIFEST_URL] to it before shipping.
  * Manifest example:
  * {
  *   "versionCode": 6,
  *   "versionName": "1.5",
- *   "apkUrl": "https://<your-host>/FlexHITT-1.5.apk",
+ *   "apkUrl": "https://<your-host>/FlexHIIT-1.5.apk",
  *   "downloadPage": "https://<your-host>/download.html",
  *   "sizeBytes": 7517429,
  *   "sha256": "...",
@@ -27,7 +27,7 @@ object UpdateChecker {
 
     /** TODO: replace with your own hosted version-manifest URL. */
     const val MANIFEST_URL =
-        "https://example.com/flexhitt-version.json"
+        "https://example.com/flexhiit-version.json"
 
     data class UpdateInfo(
         val versionCode: Int,

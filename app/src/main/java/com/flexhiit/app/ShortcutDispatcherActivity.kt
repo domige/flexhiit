@@ -1,4 +1,4 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -27,16 +27,16 @@ import android.widget.Toast
 class ShortcutDispatcherActivity : Activity() {
 
     companion object {
-        const val ACTION_OPEN_FLOAT = "com.flexhitt.app.OPEN_FLOAT"
-        const val ACTION_OPEN_WORKOUT_FLOAT = "com.flexhitt.app.OPEN_WORKOUT_FLOAT"
-        const val ACTION_OPEN_COUNTDOWN_FLOAT = "com.flexhitt.app.OPEN_COUNTDOWN_FLOAT"
+        const val ACTION_OPEN_FLOAT = "com.flexhiit.app.OPEN_FLOAT"
+        const val ACTION_OPEN_WORKOUT_FLOAT = "com.flexhiit.app.OPEN_WORKOUT_FLOAT"
+        const val ACTION_OPEN_COUNTDOWN_FLOAT = "com.flexhiit.app.OPEN_COUNTDOWN_FLOAT"
 
         /**
          * Attach the workout floating ball to an already-running [TimerService] (used when the
          * user minimizes the Run screen). Unlike [ACTION_OPEN_WORKOUT_FLOAT], this never starts a
          * new timer or asks to pick a plan.
          */
-        const val ACTION_SHOW_WORKOUT_BALL = "com.flexhitt.app.SHOW_WORKOUT_BALL"
+        const val ACTION_SHOW_WORKOUT_BALL = "com.flexhiit.app.SHOW_WORKOUT_BALL"
         private const val REQ_OVERLAY = 1001
     }
 

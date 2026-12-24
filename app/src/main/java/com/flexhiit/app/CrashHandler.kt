@@ -1,4 +1,4 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
@@ -11,7 +11,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Custom [Application] for FlexHITT.
+ * Custom [Application] for FlexHIIT.
  *
  * Its only responsibility is to install a global uncaught-exception handler that appends the
  * crash stack trace to the private crash_log.txt file. It performs no other initialization so

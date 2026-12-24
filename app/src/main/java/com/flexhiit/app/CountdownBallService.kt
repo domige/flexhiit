@@ -1,4 +1,4 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -47,8 +47,8 @@ import java.util.Locale
 class CountdownBallService : Service() {
 
     companion object {
-        const val ACTION_SHOW = "com.flexhitt.app.COUNTDOWN_SHOW"
-        const val ACTION_HIDE = "com.flexhitt.app.COUNTDOWN_HIDE"
+        const val ACTION_SHOW = "com.flexhiit.app.COUNTDOWN_SHOW"
+        const val ACTION_HIDE = "com.flexhiit.app.COUNTDOWN_HIDE"
 
         private const val CHANNEL_ID = "wt_countdown_float_channel"
         private const val NOTIF_ID = 2002

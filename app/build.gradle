@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace 'com.flexhitt.app'
+    namespace 'com.flexhiit.app'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.flexhitt.app"
+        applicationId "com.flexhiit.app"
         minSdk 24
         targetSdk 34
         versionCode 7

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Default (Chinese) user-facing strings for FlexHITT.
+  Default (Chinese) user-facing strings for FlexHIIT.
   Every key in this file must also exist in values-en/strings.xml and values-ja/strings.xml.
   Author: Nancy Deng
 -->
 <resources>
-    <string name="app_name">FlexHITT</string>
+    <string name="app_name">FlexHIIT</string>
 
     <!-- Common -->
     <string name="common_bg_description">背景</string>
@@ -98,7 +98,7 @@
     <string name="settings_update_found_header">发现新版本 v%1$s（code %2$d）</string>
     <string name="settings_update_notes_fallback">性能优化与问题修复。</string>
     <string name="settings_update_download_hint">点击「立即更新」将在 App 内下载安装包，下载完成并校验后自动唤起系统安装器覆盖安装。</string>
-    <string name="settings_update_title">🚀 FlexHITT 新版本</string>
+    <string name="settings_update_title">🚀 FlexHIIT 新版本</string>
     <string name="settings_go_download">立即更新</string>
 
     <!-- In-app download / install progress -->
@@ -114,7 +114,7 @@
     <string name="update_install_launch_failed">无法打开系统安装器，可在「文件管理 → Download」中点击 APK 手动安装。</string>
     <string name="update_sha_mismatch">安装包已损坏或校验不一致，为安全起见已取消安装，请重新更新。</string>
     <string name="update_need_permission_title">需要安装权限</string>
-    <string name="update_need_permission_message">请在系统设置中允许 FlexHITT「安装未知应用」，返回后重新点击「立即更新」。</string>
+    <string name="update_need_permission_message">请在系统设置中允许 FlexHIIT「安装未知应用」，返回后重新点击「立即更新」。</string>
     <string name="settings_download_open_failed">无法打开下载链接：%1$s</string>
 
     <!-- Plan editor screen -->
@@ -200,7 +200,7 @@
     <string name="channel_timer_name">锻炼计时</string>
     <string name="channel_timer_desc">锻炼计时前台通知</string>
     <string name="timer_notification_name">%1$s的锻炼计时</string>
-    <string name="timer_notification_name_generic">FlexHITT 锻炼计时</string>
+    <string name="timer_notification_name_generic">FlexHIIT 锻炼计时</string>
     <string name="notif_preparing">准备中…</string>
     <string name="notif_group_preparing">第%1$d/%2$d组 准备开始</string>
     <string name="notif_group_resting">第%1$d组结束，休息中</string>
@@ -216,7 +216,7 @@
     <string name="channel_workout_ball_name">训练悬浮球</string>
     <string name="channel_workout_ball_desc">锻炼计时悬浮球常驻通知</string>
     <string name="notif_workout_ball_running">训练悬浮球运行中</string>
-    <string name="notif_open_app">点击打开 FlexHITT</string>
+    <string name="notif_open_app">点击打开 FlexHIIT</string>
 
     <string name="channel_countdown_ball_name">倒计时悬浮球</string>
     <string name="channel_countdown_ball_desc">目标时间点倒计时悬浮球常驻通知</string>

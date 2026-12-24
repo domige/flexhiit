@@ -1,7 +1,7 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 /**
- * Domain model and lightweight persistence layer for FlexHITT. This file defines
+ * Domain model and lightweight persistence layer for FlexHIIT. This file defines
  * [SetItem] and [Plan], which serialize to JSON, and the [Store] object that keeps the
  * plan list plus all user preferences (prep seconds, countdown target and language) in
  * a single SharedPreferences file.

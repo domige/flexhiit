@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  English user-facing strings for FlexHITT.
+  English user-facing strings for FlexHIIT.
   Every key in this file must also exist in values/strings.xml and values-ja/strings.xml.
   Author: Nancy Deng
 -->
 <resources>
-    <string name="app_name">FlexHITT</string>
+    <string name="app_name">FlexHIIT</string>
 
     <!-- Common -->
     <string name="common_bg_description">Background</string>
@@ -98,7 +98,7 @@
     <string name="settings_update_found_header">New version v%1$s (code %2$d) available</string>
     <string name="settings_update_notes_fallback">Performance improvements and bug fixes.</string>
     <string name="settings_update_download_hint">Tap “Update now” to download the APK inside the app. After download and SHA-256 verification, the system installer opens automatically to install over the current version.</string>
-    <string name="settings_update_title">🚀 New FlexHITT version</string>
+    <string name="settings_update_title">🚀 New FlexHIIT version</string>
     <string name="settings_go_download">Update now</string>
 
     <!-- In-app download / install progress -->
@@ -114,7 +114,7 @@
     <string name="update_install_launch_failed">Could not open the installer. Tap the APK manually in Files → Download.</string>
     <string name="update_sha_mismatch">The package is corrupted or its checksum does not match. Installation was cancelled for safety; please update again.</string>
     <string name="update_need_permission_title">Install permission required</string>
-    <string name="update_need_permission_message">Allow FlexHITT to install unknown apps in system settings, then return and tap “Update now” again.</string>
+    <string name="update_need_permission_message">Allow FlexHIIT to install unknown apps in system settings, then return and tap “Update now” again.</string>
     <string name="settings_download_open_failed">Cannot open download link: %1$s</string>
 
     <!-- Plan editor screen -->
@@ -200,7 +200,7 @@
     <string name="channel_timer_name">Workout timer</string>
     <string name="channel_timer_desc">Foreground notification for the workout timer</string>
     <string name="timer_notification_name">%1$s\'s workout timer</string>
-    <string name="timer_notification_name_generic">FlexHITT workout timer</string>
+    <string name="timer_notification_name_generic">FlexHIIT workout timer</string>
     <string name="notif_preparing">Preparing…</string>
     <string name="notif_group_preparing">Set %1$d/%2$d · get ready</string>
     <string name="notif_group_resting">Set %1$d ended · resting</string>
@@ -216,7 +216,7 @@
     <string name="channel_workout_ball_name">Workout floating ball</string>
     <string name="channel_workout_ball_desc">Persistent notification for the workout timer floating ball</string>
     <string name="notif_workout_ball_running">Workout floating ball is running</string>
-    <string name="notif_open_app">Tap to open FlexHITT</string>
+    <string name="notif_open_app">Tap to open FlexHIIT</string>
 
     <string name="channel_countdown_ball_name">Countdown floating ball</string>
     <string name="channel_countdown_ball_desc">Persistent notification for the target-time countdown floating ball</string>

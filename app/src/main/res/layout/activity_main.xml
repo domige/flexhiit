@@ -50,7 +50,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="FLEXHITT · WORKOUT"
+                android:text="FLEXHIIT · WORKOUT"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.28"
@@ -96,7 +96,7 @@
         android:contentDescription="@string/main_fab_add_plan"
         android:src="@android:drawable/ic_input_add"
         app:backgroundTint="@color/brand_primary"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.FlexHitt.Fab"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.FlexHiit.Fab"
         app:tint="@android:color/white"
         app:elevation="6dp" />
 

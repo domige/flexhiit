@@ -81,7 +81,7 @@
             android:shadowRadius="28" />
 
         <!-- Bright clockwise sweep drawn while the user long-presses to confirm ending -->
-        <com.flexhitt.app.EndHoldArcView
+        <com.flexhiit.app.EndHoldArcView
             android:id="@+id/endHoldArc"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

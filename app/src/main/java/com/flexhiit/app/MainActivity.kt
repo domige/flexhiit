@@ -1,4 +1,4 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 import android.content.BroadcastReceiver
 import android.content.Context

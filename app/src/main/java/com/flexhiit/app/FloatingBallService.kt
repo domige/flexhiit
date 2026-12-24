@@ -1,4 +1,4 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -44,8 +44,8 @@ import java.util.Locale
 class FloatingBallService : Service() {
 
     companion object {
-        const val ACTION_SHOW = "com.flexhitt.app.FLOAT_SHOW"
-        const val ACTION_HIDE = "com.flexhitt.app.FLOAT_HIDE"
+        const val ACTION_SHOW = "com.flexhiit.app.FLOAT_SHOW"
+        const val ACTION_HIDE = "com.flexhiit.app.FLOAT_HIDE"
 
         private const val CHANNEL_ID = "wt_float_channel"
         private const val NOTIF_ID = 2001

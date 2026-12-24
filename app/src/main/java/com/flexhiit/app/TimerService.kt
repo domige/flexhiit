@@ -1,4 +1,4 @@
-package com.flexhitt.app
+package com.flexhiit.app
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -44,19 +44,19 @@ class TimerService : Service() {
         const val CHANNEL_ID = "wt_timer_channel"
         const val NOTIF_ID = 1001
 
-        const val ACTION_START = "com.flexhitt.app.START"
-        const val ACTION_PAUSE = "com.flexhitt.app.PAUSE"
-        const val ACTION_RESUME = "com.flexhitt.app.RESUME"
-        const val ACTION_STOP = "com.flexhitt.app.STOP"
+        const val ACTION_START = "com.flexhiit.app.START"
+        const val ACTION_PAUSE = "com.flexhiit.app.PAUSE"
+        const val ACTION_RESUME = "com.flexhiit.app.RESUME"
+        const val ACTION_STOP = "com.flexhiit.app.STOP"
 
         const val EXTRA_PLAN_ID = "plan_id"
 
         // Broadcast actions and extras
-        const val BC_TICK = "com.flexhitt.app.BC_TICK"
-        const val BC_PHASE = "com.flexhitt.app.BC_PHASE"
-        const val BC_DONE = "com.flexhitt.app.BC_DONE"
+        const val BC_TICK = "com.flexhiit.app.BC_TICK"
+        const val BC_PHASE = "com.flexhiit.app.BC_PHASE"
+        const val BC_DONE = "com.flexhiit.app.BC_DONE"
         /** Emitted from onDestroy when the timer service is manually stopped (no completion). */
-        const val BC_STOPPED = "com.flexhitt.app.BC_STOPPED"
+        const val BC_STOPPED = "com.flexhiit.app.BC_STOPPED"
         const val EXTRA_REMAIN = "remain"
         const val EXTRA_PHASE = "phase"
         const val EXTRA_SET_INDEX = "set_index"
