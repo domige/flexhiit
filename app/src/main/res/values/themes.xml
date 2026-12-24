@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Themes and reusable styles for FlexHITT. The whole UI is dark by design, so the
+  Dark Material3 parent is fixed to avoid DayNight assigning dark text to our forced
+  dark backgrounds in light mode. Author: Nancy Deng
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Every screen uses the dark design; pin the Dark parent theme directly,
+         preventing DayNight in light mode from pairing dark input text with our forced dark backgrounds and making it unreadable -->
+    <style name="Theme.WorkoutTimer" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimaryDark">@color/brand_primary_dark</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorAccent">@color/brand_accent</item>
+
+        <item name="android:windowBackground">@color/brand_bg</item>
+        <item name="android:statusBarColor">@color/brand_bg</item>
+        <item name="android:navigationBarColor">@color/brand_bg</item>
+
+        <!-- Material3 input/card/text color chain -->
+        <item name="colorSurface">@color/brand_surface</item>
+        <item name="colorOnSurface">@color/brand_text</item>
+        <item name="colorSurfaceVariant">@color/brand_surface_2</item>
+        <item name="colorOnSurfaceVariant">@color/brand_text_sub</item>
+        <item name="colorOutline">@color/brand_outline</item>
+
+        <!-- Secondary buttons such as TonalButton use dark glass grey to avoid the default Material3 purple tint -->
+        <item name="colorSecondary">@color/brand_surface_2</item>
+        <item name="colorOnSecondary">@color/brand_text</item>
+
+        <item name="android:textColorPrimary">@color/brand_text</item>
+        <item name="android:textColorSecondary">@color/brand_text_sub</item>
+        <item name="android:textColorHint">@color/brand_text_sub</item>
+    </style>
+
+    <!-- Home FAB: modern sporty rounded square -->
+    <style name="ShapeAppearance.FlexHitt.Fab" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <!-- Transparent trampoline Activity theme: no UI, finishes immediately -->
+    <style name="Theme.Transparent" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation</item>
+    </style>
+</resources>

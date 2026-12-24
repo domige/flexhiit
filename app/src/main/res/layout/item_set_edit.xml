@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Editor card for a single workout set: drag handle, set label and two tappable
+  mm:ss chips (work / rest) that open the number-wheel time picker.
+  Delete is a left-swipe action with Undo; reorder is long-press drag.
+  Author: Nancy Deng
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_glass_row">
+
+    <ImageView
+        android:id="@+id/ivDragHandle"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:src="@drawable/ic_drag_handle"
+        android:contentDescription="@string/plan_edit_sets_header" />
+
+    <TextView
+        android:id="@+id/tvSetLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="6dp"
+        android:text="@string/item_set_label_preview"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="@color/brand_text" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_marginStart="8dp">
+
+        <TextView
+            android:id="@+id/tvDurationLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/item_set_duration_hint"
+            android:textSize="10sp"
+            android:letterSpacing="0.08"
+            android:textColor="@color/brand_text_sub"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/btnDuration"
+            android:layout_width="64dp"
+            android:layout_height="38dp"
+            android:gravity="center"
+            android:text="00:30"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:textColor="@color/brand_primary"
+            android:background="@drawable/bg_time_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/plan_edit_wheel_duration_title" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_marginStart="8dp">
+
+        <TextView
+            android:id="@+id/tvRestLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/item_set_rest_hint"
+            android:textSize="10sp"
+            android:letterSpacing="0.08"
+            android:textColor="@color/brand_text_sub"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/btnRest"
+            android:layout_width="64dp"
+            android:layout_height="38dp"
+            android:gravity="center"
+            android:text="00:15"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:textColor="@color/brand_text"
+            android:background="@drawable/bg_time_chip"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/plan_edit_wheel_rest_title" />
+    </LinearLayout>
+</LinearLayout>

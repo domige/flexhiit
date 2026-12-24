@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vertical gradient scrim over the artwork: darkens the top for the title/gear, reveals the image in the middle and darkens the bottom for cards. Author: Nancy Deng -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#D9121419"
+        android:centerColor="#7314161A"
+        android:centerY="0.42"
+        android:endColor="#F2121419"
+        android:type="linear" />
+</shape>

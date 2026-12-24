@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Floating-ball background: soft outer glow, orange gradient stroke and a dark
+  glass core, sharing the app cards' glass visual language. Author: Nancy Deng
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Outermost layer: soft orange edge halo -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#33FF5B0F" />
+            <corners android:radius="30dp" />
+        </shape>
+    </item>
+
+    <!-- Orange gradient stroke layer -->
+    <item
+        android:left="1.5dp"
+        android:top="1.5dp"
+        android:right="1.5dp"
+        android:bottom="1.5dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:startColor="@color/brand_orange_start"
+                android:endColor="@color/brand_orange_end" />
+            <corners android:radius="28.5dp" />
+        </shape>
+    </item>
+
+    <!-- Dark translucent glass core -->
+    <item
+        android:left="3dp"
+        android:top="3dp"
+        android:right="3dp"
+        android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#F2171A21" />
+            <corners android:radius="27dp" />
+        </shape>
+    </item>
+</layer-list>

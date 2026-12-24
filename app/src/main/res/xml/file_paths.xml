@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FileProvider paths used to hand the downloaded update APK to the system package installer.
+  The APK is downloaded via DownloadManager into the app-private external "updates/" folder.
+  Author: Nancy Deng
+-->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path
+        name="updates"
+        path="updates/" />
+    <external-files-path
+        name="external_files_root"
+        path="." />
+    <cache-path
+        name="cache_root"
+        path="." />
+</paths>

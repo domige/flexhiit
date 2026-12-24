@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Shortcut icon for starting the #2 ranked plan: the same gold circle as Top1
+  with one large and one small white star. Author: Nancy Deng
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Gold circular base (identical to Top1) -->
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M12,2A10,10 0 1,0 12,22A10,10 0 1,0 12,2Z" />
+    <!-- Large star: scale the (12,12)-centered star by 0.92 and nudge it down-left -->
+    <group
+        android:scaleX="0.92"
+        android:scaleY="0.92"
+        android:pivotX="12"
+        android:pivotY="12"
+        android:translateX="-1.7"
+        android:translateY="1.1">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12,5.2l2.0,4.06 4.48,0.65 -3.24,3.16 0.77,4.46L12,15.42l-4.01,2.11 0.77,-4.46 -3.24,-3.16 4.48,-0.65z" />
+    </group>
+    <!-- Small star: shrink the same star by 0.46 and move it to the upper right -->
+    <group
+        android:scaleX="0.46"
+        android:scaleY="0.46"
+        android:pivotX="12"
+        android:pivotY="12"
+        android:translateX="4.7"
+        android:translateY="-4.0">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12,5.2l2.0,4.06 4.48,0.65 -3.24,3.16 0.77,4.46L12,15.42l-4.01,2.11 0.77,-4.46 -3.24,-3.16 4.48,-0.65z" />
+    </group>
+</vector>

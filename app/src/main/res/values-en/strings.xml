@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English user-facing strings for FlexHITT.
+  Every key in this file must also exist in values/strings.xml and values-ja/strings.xml.
+  Author: Nancy Deng
+-->
+<resources>
+    <string name="app_name">FlexHITT</string>
+
+    <!-- Common -->
+    <string name="common_bg_description">Background</string>
+    <string name="common_save">Save</string>
+    <string name="common_undo">Undo</string>
+    <string name="common_got_it">Got it</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_confirm">OK</string>
+    <string name="common_later">Later</string>
+    <string name="common_overlay_permission">Please grant the overlay permission first</string>
+    <string name="common_overlay_permission_off">Overlay permission is not enabled</string>
+
+    <!-- Main screen / plan list -->
+    <string name="main_hero_title">Give it your all today</string>
+    <string name="main_hint_drag">Long-press a card to reorder\u0020\u0020·\u0020\u0020Swipe left to delete\u0020\u0020·\u0020\u0020Swipe right for history</string>
+    <string name="main_fab_add_plan">New plan</string>
+    <string name="main_crash_log_title">Previous crash log</string>
+    <string name="main_deleted_snackbar">Deleted “%1$s”</string>
+    <string name="main_swipe_delete">Delete</string>
+    <string name="main_swipe_history">History</string>
+
+    <!-- Plan history dialog (right-swipe on a plan card) -->
+    <string name="history_title">History of “%1$s”</string>
+    <string name="history_summary">%1$d completed sessions</string>
+    <string name="history_empty">No completed sessions yet. Finish the whole plan and it will be recorded here automatically.</string>
+    <string name="history_duration_min_sec">%1$dm %2$ds</string>
+    <string name="history_duration_sec">%1$ds</string>
+    <string name="history_record_sub">Completed %1$d sets · Duration %2$s</string>
+    <string name="history_clear">Clear</string>
+    <string name="history_clear_confirm_title">Clear history for this plan?</string>
+    <string name="history_clear_confirm_message">All %2$d history records of “%1$s” will be deleted. This cannot be undone.</string>
+    <string name="history_cleared">History of “%1$s” cleared</string>
+
+    <!-- Launcher shortcuts -->
+    <string name="shortcut_workout_ball">Workout ball</string>
+    <string name="shortcut_workout_ball_long">Open the workout floating ball (choose a plan when several exist)</string>
+    <string name="shortcut_countdown_ball">Countdown ball</string>
+    <string name="shortcut_countdown_ball_long">Open the target-time countdown floating ball</string>
+    <string name="shortcut_plan_start_short">Start: %1$s</string>
+    <string name="shortcut_plan_start_long">Start: %1$s</string>
+    <string name="shortcut_no_plans">No workout plans yet. Create one in the app first</string>
+    <string name="shortcut_pick_plan_title">Choose the plan for the workout floating ball</string>
+    <string name="shortcut_overlay_denied">Overlay permission denied; cannot open the floating ball</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language_title">🌐 Language</string>
+    <string name="settings_language_change">Change language</string>
+
+    <!-- Custom user name -->
+    <string name="settings_user_name_title">🏷️ Workout name</string>
+    <string name="settings_user_name_desc">Used on the finish screen, in notifications and voice greetings. Leave empty for a generic greeting.</string>
+    <string name="settings_user_name_hint">Your name or nickname</string>
+    <string name="settings_user_name_save">Save name</string>
+    <string name="settings_user_name_saved">Name saved: %1$s</string>
+    <string name="settings_user_name_cleared">Name cleared; a generic greeting will be used</string>
+    <string name="settings_language_current">Current: %1$s</string>
+    <string name="settings_language_current_default">Current: English</string>
+    <string name="language_name_system">Follow system</string>
+    <string name="language_name_zh">中文</string>
+    <string name="language_name_en">English</string>
+    <string name="language_name_ja">日本語</string>
+
+    <string name="settings_prep_title">⏱ Next-set prep reminder</string>
+    <string name="settings_prep_desc">How many seconds before the rest ends to speak the “next set, get ready” announcement. Set 0 to disable.</string>
+    <string name="settings_prep_hint">Reminder seconds in advance (0-300)</string>
+    <string name="settings_prep_invalid">Please enter a value from 0 to 300 seconds</string>
+    <string name="settings_prep_saved_on">Saved: reminder %1$d seconds before start</string>
+    <string name="settings_prep_saved_off">Saved: pre-start reminder disabled</string>
+
+    <string name="settings_countdown_title">⏰ Countdown ball default target</string>
+    <string name="settings_target_preview">Default target: 19:00</string>
+    <string name="settings_target_label">Default target: %1$02d:%2$02d (daily cycle; the nearest occurrence is used)</string>
+    <string name="settings_countdown_desc">Repeats daily; the ball always counts down to the nearest upcoming occurrence. At the target time it rings, vibrates and speaks.</string>
+    <string name="settings_pick_time">Set target time</string>
+    <string name="settings_open_countdown">Open countdown ball</string>
+    <string name="settings_target_set">Default target time set to %1$02d:%2$02d</string>
+    <string name="settings_countdown_opened">Countdown floating ball opened</string>
+
+    <string name="settings_about_title">🚀 About and updates</string>
+    <string name="settings_version_preview">Current version: v1.0</string>
+    <string name="settings_version_value">Current version: v%1$s (code %2$d)</string>
+    <string name="settings_update_desc">When a new version is found you can download and install it right inside the app, no web page needed.</string>
+    <string name="settings_check_update">Check for updates</string>
+    <string name="settings_checking">Checking…</string>
+    <string name="settings_check_failed">Check failed: the network is unavailable or the version manifest is temporarily unreachable. Please try again later.</string>
+    <string name="settings_up_to_date">Already up to date (v%1$s)</string>
+    <string name="settings_update_size"> · %1$.1f MB</string>
+    <string name="settings_update_published"> · Released %1$s</string>
+    <string name="settings_update_found_header">New version v%1$s (code %2$d) available</string>
+    <string name="settings_update_notes_fallback">Performance improvements and bug fixes.</string>
+    <string name="settings_update_download_hint">Tap “Update now” to download the APK inside the app. After download and SHA-256 verification, the system installer opens automatically to install over the current version.</string>
+    <string name="settings_update_title">🚀 New FlexHITT version</string>
+    <string name="settings_go_download">Update now</string>
+
+    <!-- In-app download / install progress -->
+    <string name="update_downloading_title">Downloading update</string>
+    <string name="update_download_pending">Waiting to download…</string>
+    <string name="update_download_percent">%1$d%% downloaded</string>
+    <string name="update_download_failed_title">Download failed</string>
+    <string name="update_download_failed">Download failed (error code %1$d). Check the network and try again.</string>
+    <string name="update_download_failed_generic">Could not start the download. Check the network and that the system Download Manager is available.</string>
+    <string name="update_cancel_download">Cancel download</string>
+    <string name="update_verifying">Verifying the package (SHA-256)…</string>
+    <string name="update_installing">Verified. Opening the system installer…</string>
+    <string name="update_install_launch_failed">Could not open the installer. Tap the APK manually in Files → Download.</string>
+    <string name="update_sha_mismatch">The package is corrupted or its checksum does not match. Installation was cancelled for safety; please update again.</string>
+    <string name="update_need_permission_title">Install permission required</string>
+    <string name="update_need_permission_message">Allow FlexHITT to install unknown apps in system settings, then return and tap “Update now” again.</string>
+    <string name="settings_download_open_failed">Cannot open download link: %1$s</string>
+
+    <!-- Plan editor screen -->
+    <string name="plan_edit_title">Create / edit workout plan</string>
+    <string name="plan_edit_name_hint">Plan name (e.g. Morning stretch)</string>
+    <string name="plan_edit_start_preview">Daily start time: 07:00</string>
+    <string name="plan_edit_start_value">Daily start time: %1$s</string>
+    <string name="plan_edit_sets_header">Sets · Long-press to drag · Swipe left to delete</string>
+    <string name="plan_edit_apply_all_title">⚡ Apply to every set at once</string>
+    <string name="plan_edit_uniform_duration_hint">Uniform work</string>
+    <string name="plan_edit_uniform_rest_hint">Uniform rest</string>
+    <string name="plan_edit_apply_all">Apply to all sets</string>
+    <string name="plan_edit_add_set">+ Add a set</string>
+    <string name="plan_edit_save">Save plan</string>
+    <string name="plan_edit_invalid_duration">Work duration must be greater than 0 seconds</string>
+    <string name="plan_edit_apply_done">Applied to all %1$d sets: %2$s work / %3$s rest</string>
+    <string name="plan_edit_keep_one">Keep at least one set</string>
+    <string name="plan_edit_name_required">Please enter a plan name</string>
+    <string name="plan_edit_wheel_duration_title">Work duration (min / sec)</string>
+    <string name="plan_edit_wheel_rest_title">Rest duration (min / sec)</string>
+    <string name="plan_edit_wheel_all_duration_title">Uniform work duration (min / sec)</string>
+    <string name="plan_edit_wheel_all_rest_title">Uniform rest duration (min / sec)</string>
+    <string name="plan_edit_duration_zero">Set %1$d work duration must be greater than 0 seconds</string>
+
+    <!-- Set edit row -->
+    <string name="item_set_label">Set %1$d</string>
+    <string name="item_set_label_preview">Set 1</string>
+    <string name="item_set_duration_hint">Work</string>
+    <string name="item_set_rest_hint">Rest</string>
+    <string name="item_set_delete">Del</string>
+    <string name="item_set_deleted_snackbar">Set %1$d deleted</string>
+    <string name="wheel_unit_min">min</string>
+    <string name="wheel_unit_sec">sec</string>
+
+    <!-- Run screen -->
+    <string name="run_plan_name_default">Workout plan</string>
+    <string name="run_phase_training">🔥 Training</string>
+    <string name="run_phase_rest">🧘 Resting</string>
+    <string name="run_phase_finished">✅ Completed</string>
+    <string name="run_phase_preparing">⏳ Get ready</string>
+    <string name="run_prepare">Ready</string>
+    <string name="run_set_progress">Set %1$d / %2$d</string>
+    <string name="run_set_progress_preview">Set 1 / 3</string>
+    <string name="run_hint_training">Keep your rhythm. Go!</string>
+    <string name="run_hint_rest">Catch your breath; get ready for the next set</string>
+    <string name="run_hint_finished">%1$s, you were amazing today!</string>
+    <string name="run_hint_finished_generic">Amazing work today — keep it up!</string>
+    <string name="run_pause">Pause</string>
+    <string name="run_resume">Resume</string>
+    <string name="run_stop">End</string>
+    <string name="run_dial_tap_hint">Tap to pause / resume · Long-press to end</string>
+    <string name="run_dial_paused">Paused · tap the dial to resume</string>
+    <string name="run_dial_ending">Keep holding · the arc completes to end the workout</string>
+    <string name="run_training_complete">Workout complete!</string>
+    <string name="run_plan_missing">This plan does not exist or has been deleted</string>
+
+    <!-- Plan list item -->
+    <string name="item_plan_name_default">Plan name</string>
+    <string name="item_plan_meta_preview">3 sets · Daily 07:00 · About 10 min</string>
+    <string name="item_plan_meta">%1$d sets · Daily %2$s · About %3$d min</string>
+    <string name="item_plan_start">Start workout</string>
+    <string name="item_plan_running">Workout in progress…</string>
+    <string name="item_plan_edit">Edit plan</string>
+
+    <!-- Workout floating ball -->
+    <string name="ball_standby">Standby</string>
+    <string name="ball_set_progress">Set %1$d/%2$d</string>
+    <string name="ball_training">Workout</string>
+    <string name="ball_rest_progress">Rest %1$d/%2$d</string>
+    <string name="ball_finished">✅ Done</string>
+    <string name="ball_tap_hint">Tap to start/pause</string>
+    <string name="ball_workout_ended">Workout ended</string>
+
+    <!-- Countdown floating ball -->
+    <string name="countdown_time_up">⏰ Time is up!</string>
+    <string name="countdown_target_today">Target %1$02d:%2$02d</string>
+    <string name="countdown_target_tomorrow">Tomorrow %1$02d:%2$02d</string>
+    <string name="countdown_fire_message">Countdown complete. It is now %1$d:%2$02d</string>
+    <string name="countdown_fire_message_sharp">Countdown complete. It is now %1$d o\'clock sharp</string>
+    <string name="countdown_ball_closed">Countdown floating ball closed</string>
+
+    <!-- Notification channels and content -->
+    <string name="channel_timer_name">Workout timer</string>
+    <string name="channel_timer_desc">Foreground notification for the workout timer</string>
+    <string name="timer_notification_name">%1$s\'s workout timer</string>
+    <string name="timer_notification_name_generic">FlexHITT workout timer</string>
+    <string name="notif_preparing">Preparing…</string>
+    <string name="notif_group_preparing">Set %1$d/%2$d · get ready</string>
+    <string name="notif_group_resting">Set %1$d ended · resting</string>
+    <string name="notif_group_training">Set %1$d/%2$d · training</string>
+    <string name="notif_training">Training</string>
+    <string name="notif_group_ending">Set %1$d ending soon</string>
+    <string name="notif_ending_soon">Ending soon</string>
+    <string name="notif_prepare_group">Preparing set %1$d</string>
+    <string name="notif_training_complete">Workout complete</string>
+    <string name="notif_paused">Paused</string>
+    <string name="timer_plan_invalid">Invalid workout plan</string>
+
+    <string name="channel_workout_ball_name">Workout floating ball</string>
+    <string name="channel_workout_ball_desc">Persistent notification for the workout timer floating ball</string>
+    <string name="notif_workout_ball_running">Workout floating ball is running</string>
+    <string name="notif_open_app">Tap to open FlexHITT</string>
+
+    <string name="channel_countdown_ball_name">Countdown floating ball</string>
+    <string name="channel_countdown_ball_desc">Persistent notification for the target-time countdown floating ball</string>
+    <string name="notif_countdown_ball_running">Countdown floating ball is running</string>
+
+    <!-- Foreground service special-use subtypes (shown by the system) -->
+    <string name="fgs_workout_subtype">Shows the workout timer floating ball above other apps</string>
+    <string name="fgs_countdown_subtype">Shows the target-time countdown floating ball above other apps</string>
+
+    <!-- Crash screen and crash log header -->
+    <string name="crash_log_header">=== Crash time: %1$s ===</string>
+    <string name="crash_dialog_title">The previous run crashed. Please send the log below to the developer</string>
+    <string name="crash_copy_log">Copy crash log</string>
+    <string name="crash_copied">Copied; you can now paste and send it</string>
+    <string name="crash_clipboard_unavailable">Cannot access the clipboard</string>
+    <string name="crash_clear_enter">Clear the log and enter the app</string>
+
+    <!-- Text-to-speech sentences -->
+    <string name="tts_group_start">%3$s training. Group %1$d of %2$d</string>
+    <string name="tts_group_finished_rest">%1$s training, group %2$d complete. Rest for %3$s</string>
+    <string name="tts_duration_min_sec">%1$d minutes %2$d seconds</string>
+    <string name="tts_duration_min">%1$d minutes</string>
+    <string name="tts_duration_sec">%1$d seconds</string>
+    <string name="tts_start">Start</string>
+    <string name="tts_group_ending_soon">Group %1$d ending soon</string>
+    <string name="tts_next_group_prepare">Group %1$d, get ready to start</string>
+    <string name="tts_end">End</string>
+    <string name="tts_all_done">%1$s training fully complete. Great work</string>
+    <string name="tts_all_done_named">Great work, %2$s! %1$s training fully complete.</string>
+</resources>

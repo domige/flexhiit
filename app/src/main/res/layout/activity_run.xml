@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Run screen: large countdown readout, phase/set labels, motivational hint
+  and pause/resume/end controls. Author: Nancy Deng
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp"
+    android:background="@drawable/bg_run_gradient">
+
+    <TextView
+        android:id="@+id/tvPlanName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/run_plan_name_default"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.22"
+        android:textColor="@color/brand_text_sub"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:id="@+id/tvPhase"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/run_phase_training"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.06"
+        android:textColor="@color/brand_primary"
+        android:background="@drawable/bg_phase_pill"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="9dp"
+        android:layout_marginTop="18dp" />
+
+    <TextView
+        android:id="@+id/tvSet"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/run_set_progress_preview"
+        android:textSize="14sp"
+        android:letterSpacing="0.08"
+        android:textColor="@color/brand_text_sub"
+        android:layout_marginTop="12dp" />
+
+    <!-- Circular timer dial: light tap pauses/resumes, long press draws a 2s arc to end -->
+    <FrameLayout
+        android:id="@+id/timerDial"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:layout_marginTop="26dp"
+        android:background="@drawable/bg_dial_ripple"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/run_dial_tap_hint">
+
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="00:30"
+            android:textSize="96sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.04"
+            android:maxLines="1"
+            android:includeFontPadding="false"
+            app:autoSizeTextType="uniform"
+            app:autoSizeMinTextSize="44sp"
+            app:autoSizeMaxTextSize="96sp"
+            app:autoSizeStepGranularity="2sp"
+            android:textColor="@color/brand_text"
+            android:shadowColor="#B3FF6A1A"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="28" />
+
+        <!-- Bright clockwise sweep drawn while the user long-presses to confirm ending -->
+        <com.flexhitt.app.EndHoldArcView
+            android:id="@+id/endHoldArc"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/run_hint_training"
+        android:textSize="14sp"
+        android:letterSpacing="0.05"
+        android:textColor="@color/brand_text_sub"
+        android:layout_marginTop="22dp" />
+
+    <TextView
+        android:id="@+id/tvDialHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/run_dial_tap_hint"
+        android:textSize="12sp"
+        android:gravity="center"
+        android:letterSpacing="0.08"
+        android:textColor="@color/brand_primary"
+        android:alpha="0.9"
+        android:layout_marginTop="8dp"
+        android:paddingHorizontal="24dp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

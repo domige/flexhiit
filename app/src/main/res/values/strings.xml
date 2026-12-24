@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Default (Chinese) user-facing strings for FlexHITT.
+  Every key in this file must also exist in values-en/strings.xml and values-ja/strings.xml.
+  Author: Nancy Deng
+-->
+<resources>
+    <string name="app_name">FlexHITT</string>
+
+    <!-- Common -->
+    <string name="common_bg_description">背景</string>
+    <string name="common_save">保存</string>
+    <string name="common_undo">撤销</string>
+    <string name="common_got_it">知道了</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_confirm">确定</string>
+    <string name="common_later">以后再说</string>
+    <string name="common_overlay_permission">请先授予悬浮窗权限</string>
+    <string name="common_overlay_permission_off">悬浮窗权限未开启</string>
+
+    <!-- Main screen / plan list -->
+    <string name="main_hero_title">今天也要全力以赴</string>
+    <string name="main_hint_drag">长按卡片拖动排序\u0020\u0020·\u0020\u0020左滑删除\u0020\u0020·\u0020\u0020右滑查看历史</string>
+    <string name="main_fab_add_plan">新建计划</string>
+    <string name="main_crash_log_title">上次崩溃日志</string>
+    <string name="main_deleted_snackbar">已删除「%1$s」</string>
+    <string name="main_swipe_delete">删除</string>
+    <string name="main_swipe_history">历史</string>
+
+    <!-- Plan history dialog (right-swipe on a plan card) -->
+    <string name="history_title">「%1$s」的训练历史</string>
+    <string name="history_summary">共 %1$d 次完整训练记录</string>
+    <string name="history_empty">还没有完整训练记录。把计划从头练到结束后，会自动记录在这里。</string>
+    <string name="history_duration_min_sec">%1$d分%2$d秒</string>
+    <string name="history_duration_sec">%1$d秒</string>
+    <string name="history_record_sub">完成 %1$d 组 · 训练用时 %2$s</string>
+    <string name="history_clear">清空</string>
+    <string name="history_clear_confirm_title">清空该计划的历史记录？</string>
+    <string name="history_clear_confirm_message">将删除「%1$s」的全部 %2$d 条历史记录，此操作不可恢复。</string>
+    <string name="history_cleared">已清空「%1$s」的历史记录</string>
+
+    <!-- Launcher shortcuts -->
+    <string name="shortcut_workout_ball">训练悬浮球</string>
+    <string name="shortcut_workout_ball_long">打开训练悬浮球（多计划需选择）</string>
+    <string name="shortcut_countdown_ball">倒计时悬浮球</string>
+    <string name="shortcut_countdown_ball_long">打开目标时间点倒计时悬浮球</string>
+    <string name="shortcut_plan_start_short">开始:%1$s</string>
+    <string name="shortcut_plan_start_long">开始：%1$s</string>
+    <string name="shortcut_no_plans">还没有训练计划，请先在 App 中新建</string>
+    <string name="shortcut_pick_plan_title">选择训练悬浮球对应的计划</string>
+    <string name="shortcut_overlay_denied">未授予悬浮窗权限，无法打开悬浮球</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">全局设置</string>
+    <string name="settings_language_title">🌐 语言</string>
+    <string name="settings_language_change">切换语言</string>
+
+    <!-- Custom user name -->
+    <string name="settings_user_name_title">🏷️ 训练称呼</string>
+    <string name="settings_user_name_desc">训练完成页、通知和语音播报中使用的名字；留空则使用通用问候。</string>
+    <string name="settings_user_name_hint">输入你的名字或昵称</string>
+    <string name="settings_user_name_save">保存称呼</string>
+    <string name="settings_user_name_saved">称呼已保存：%1$s</string>
+    <string name="settings_user_name_cleared">已清空称呼，将使用通用问候</string>
+    <string name="settings_language_current">当前：%1$s</string>
+    <string name="settings_language_current_default">当前：中文</string>
+    <string name="language_name_system">跟随系统</string>
+    <string name="language_name_zh">中文</string>
+    <string name="language_name_en">English</string>
+    <string name="language_name_ja">日本語</string>
+
+    <string name="settings_prep_title">⏱ 下一组准备提醒</string>
+    <string name="settings_prep_desc">组间休息结束前多少秒，提前语音播报「下一组准备开始」。填 0 关闭。</string>
+    <string name="settings_prep_hint">提前提醒秒数（0-300）</string>
+    <string name="settings_prep_invalid">请输入 0-300 的秒数</string>
+    <string name="settings_prep_saved_on">已保存：开始前 %1$d 秒提醒</string>
+    <string name="settings_prep_saved_off">已保存：开始前提醒已关闭</string>
+
+    <string name="settings_countdown_title">⏰ 倒计时悬浮球默认目标</string>
+    <string name="settings_target_preview">默认目标时间：19:00</string>
+    <string name="settings_target_label">默认目标时间：%1$02d:%2$02d（每日循环，取距现在最近的一次）</string>
+    <string name="settings_countdown_desc">每日循环，悬浮球始终倒计时到距离当前最近的一次；到点响铃、震动并语音提醒。</string>
+    <string name="settings_pick_time">设置目标时间</string>
+    <string name="settings_open_countdown">打开倒计时球</string>
+    <string name="settings_target_set">默认目标时间已设为 %1$02d:%2$02d</string>
+    <string name="settings_countdown_opened">倒计时悬浮球已打开</string>
+
+    <string name="settings_about_title">🚀 关于与版本更新</string>
+    <string name="settings_version_preview">当前版本：v1.0</string>
+    <string name="settings_version_value">当前版本：v%1$s（code %2$d）</string>
+    <string name="settings_update_desc">检测到新版本后可直接在 App 内下载安装，无需跳转网页。</string>
+    <string name="settings_check_update">检查新版本</string>
+    <string name="settings_checking">正在检查…</string>
+    <string name="settings_check_failed">检查失败：网络不可用或版本清单暂时无法访问，请稍后再试</string>
+    <string name="settings_up_to_date">已是最新版本 v%1$s</string>
+    <string name="settings_update_size"> · %1$.1f MB</string>
+    <string name="settings_update_published"> · 发布于 %1$s</string>
+    <string name="settings_update_found_header">发现新版本 v%1$s（code %2$d）</string>
+    <string name="settings_update_notes_fallback">性能优化与问题修复。</string>
+    <string name="settings_update_download_hint">点击「立即更新」将在 App 内下载安装包，下载完成并校验后自动唤起系统安装器覆盖安装。</string>
+    <string name="settings_update_title">🚀 FlexHITT 新版本</string>
+    <string name="settings_go_download">立即更新</string>
+
+    <!-- In-app download / install progress -->
+    <string name="update_downloading_title">正在下载更新</string>
+    <string name="update_download_pending">等待下载…</string>
+    <string name="update_download_percent">已下载 %1$d%%</string>
+    <string name="update_download_failed_title">下载失败</string>
+    <string name="update_download_failed">下载失败（错误码 %1$d），请检查网络后重试。</string>
+    <string name="update_download_failed_generic">无法启动下载，请检查网络或系统下载管理器是否可用。</string>
+    <string name="update_cancel_download">取消下载</string>
+    <string name="update_verifying">正在校验安装包（SHA-256）…</string>
+    <string name="update_installing">校验通过，正在打开系统安装器…</string>
+    <string name="update_install_launch_failed">无法打开系统安装器，可在「文件管理 → Download」中点击 APK 手动安装。</string>
+    <string name="update_sha_mismatch">安装包已损坏或校验不一致，为安全起见已取消安装，请重新更新。</string>
+    <string name="update_need_permission_title">需要安装权限</string>
+    <string name="update_need_permission_message">请在系统设置中允许 FlexHITT「安装未知应用」，返回后重新点击「立即更新」。</string>
+    <string name="settings_download_open_failed">无法打开下载链接：%1$s</string>
+
+    <!-- Plan editor screen -->
+    <string name="plan_edit_title">新建 / 编辑训练计划</string>
+    <string name="plan_edit_name_hint">计划名称（如：晨间拉伸）</string>
+    <string name="plan_edit_start_preview">每天开始时间：07:00</string>
+    <string name="plan_edit_start_value">每天开始时间：%1$s</string>
+    <string name="plan_edit_sets_header">训练组 · 长按拖动排序 · 左滑删除</string>
+    <string name="plan_edit_apply_all_title">⚡ 一键设置所有组</string>
+    <string name="plan_edit_uniform_duration_hint">统一训练</string>
+    <string name="plan_edit_uniform_rest_hint">统一休息</string>
+    <string name="plan_edit_apply_all">应用到所有组</string>
+    <string name="plan_edit_add_set">+ 添加一组</string>
+    <string name="plan_edit_save">保存计划</string>
+    <string name="plan_edit_invalid_duration">训练时长需大于 0 秒</string>
+    <string name="plan_edit_apply_done">已把所有 %1$d 组设为 %2$s / 休息 %3$s</string>
+    <string name="plan_edit_keep_one">至少保留一组</string>
+    <string name="plan_edit_name_required">请填写计划名称</string>
+    <string name="plan_edit_wheel_duration_title">设置训练时长（分 / 秒）</string>
+    <string name="plan_edit_wheel_rest_title">设置休息时长（分 / 秒）</string>
+    <string name="plan_edit_wheel_all_duration_title">统一训练时长（分 / 秒）</string>
+    <string name="plan_edit_wheel_all_rest_title">统一休息时长（分 / 秒）</string>
+    <string name="plan_edit_duration_zero">第 %1$d 组的训练时长需大于 0 秒</string>
+
+    <!-- Set edit row -->
+    <string name="item_set_label">第 %1$d 组</string>
+    <string name="item_set_label_preview">第 1 组</string>
+    <string name="item_set_duration_hint">训练</string>
+    <string name="item_set_rest_hint">休息</string>
+    <string name="item_set_delete">删</string>
+    <string name="item_set_deleted_snackbar">已删除第 %1$d 组</string>
+    <string name="wheel_unit_min">分</string>
+    <string name="wheel_unit_sec">秒</string>
+
+    <!-- Run screen -->
+    <string name="run_plan_name_default">训练计划</string>
+    <string name="run_phase_training">🔥 训练中</string>
+    <string name="run_phase_rest">🧘 休息中</string>
+    <string name="run_phase_finished">✅ 已完成</string>
+    <string name="run_phase_preparing">⏳ 准备开始</string>
+    <string name="run_prepare">准备</string>
+    <string name="run_set_progress">第 %1$d / %2$d 组</string>
+    <string name="run_set_progress_preview">第 1 / 3 组</string>
+    <string name="run_hint_training">保持节奏，加油！</string>
+    <string name="run_hint_rest">调整呼吸，准备下一组</string>
+    <string name="run_hint_finished">%1$s，今天也很棒！</string>
+    <string name="run_hint_finished_generic">今天也很棒，继续加油！</string>
+    <string name="run_pause">暂停</string>
+    <string name="run_resume">继续</string>
+    <string name="run_stop">结束</string>
+    <string name="run_dial_tap_hint">轻触暂停 / 恢复 · 长按圆环结束</string>
+    <string name="run_dial_paused">已暂停 · 轻触圆环继续</string>
+    <string name="run_dial_ending">继续按住 · 圆环画满一圈后结束训练</string>
+    <string name="run_training_complete">训练完成！</string>
+    <string name="run_plan_missing">计划不存在或已被删除</string>
+
+    <!-- Plan list item -->
+    <string name="item_plan_name_default">计划名称</string>
+    <string name="item_plan_meta_preview">3 组 · 每天 07:00 · 约 10 分钟</string>
+    <string name="item_plan_meta">%1$d 组 · 每天 %2$s · 约 %3$d 分钟</string>
+    <string name="item_plan_start">开始训练</string>
+    <string name="item_plan_running">训练进行中…</string>
+    <string name="item_plan_edit">编辑计划</string>
+
+    <!-- Workout floating ball -->
+    <string name="ball_standby">待机</string>
+    <string name="ball_set_progress">第 %1$d/%2$d 组</string>
+    <string name="ball_training">训练</string>
+    <string name="ball_rest_progress">休息 %1$d/%2$d</string>
+    <string name="ball_finished">✅ 完成</string>
+    <string name="ball_tap_hint">点按开始/暂停</string>
+    <string name="ball_workout_ended">已结束训练</string>
+
+    <!-- Countdown floating ball -->
+    <string name="countdown_time_up">⏰ 时间到！</string>
+    <string name="countdown_target_today">距%1$02d:%2$02d</string>
+    <string name="countdown_target_tomorrow">距明日 %1$02d:%2$02d</string>
+    <string name="countdown_fire_message">倒计时结束，现在%1$d点%2$d分</string>
+    <string name="countdown_fire_message_sharp">倒计时结束，现在%1$d点整</string>
+    <string name="countdown_ball_closed">已关闭倒计时悬浮球</string>
+
+    <!-- Notification channels and content -->
+    <string name="channel_timer_name">锻炼计时</string>
+    <string name="channel_timer_desc">锻炼计时前台通知</string>
+    <string name="timer_notification_name">%1$s的锻炼计时</string>
+    <string name="timer_notification_name_generic">FlexHITT 锻炼计时</string>
+    <string name="notif_preparing">准备中…</string>
+    <string name="notif_group_preparing">第%1$d/%2$d组 准备开始</string>
+    <string name="notif_group_resting">第%1$d组结束，休息中</string>
+    <string name="notif_group_training">第%1$d/%2$d组 训练中</string>
+    <string name="notif_training">训练中</string>
+    <string name="notif_group_ending">第%1$d组即将结束</string>
+    <string name="notif_ending_soon">即将结束</string>
+    <string name="notif_prepare_group">准备第%1$d组</string>
+    <string name="notif_training_complete">训练完成</string>
+    <string name="notif_paused">已暂停</string>
+    <string name="timer_plan_invalid">计划无效</string>
+
+    <string name="channel_workout_ball_name">训练悬浮球</string>
+    <string name="channel_workout_ball_desc">锻炼计时悬浮球常驻通知</string>
+    <string name="notif_workout_ball_running">训练悬浮球运行中</string>
+    <string name="notif_open_app">点击打开 FlexHITT</string>
+
+    <string name="channel_countdown_ball_name">倒计时悬浮球</string>
+    <string name="channel_countdown_ball_desc">目标时间点倒计时悬浮球常驻通知</string>
+    <string name="notif_countdown_ball_running">倒计时悬浮球运行中</string>
+
+    <!-- Foreground service special-use subtypes (shown by the system) -->
+    <string name="fgs_workout_subtype">在其他应用上层显示训练计时悬浮球</string>
+    <string name="fgs_countdown_subtype">在其他应用上层显示目标时间点倒计时悬浮球</string>
+
+    <!-- Crash screen and crash log header -->
+    <string name="crash_log_header">=== 崩溃时间: %1$s ===</string>
+    <string name="crash_dialog_title">检测到上次崩溃，请把以下日志发给开发者</string>
+    <string name="crash_copy_log">复制崩溃日志</string>
+    <string name="crash_copied">已复制，可粘贴发送</string>
+    <string name="crash_clipboard_unavailable">无法访问剪贴板</string>
+    <string name="crash_clear_enter">清除日志并进入应用</string>
+
+    <!-- Text-to-speech sentences -->
+    <string name="tts_group_start">%3$s训练，第%1$d组</string>
+    <string name="tts_group_finished_rest">%1$s训练，第%2$d组已结束，休息%3$s</string>
+    <string name="tts_duration_min_sec">%1$d分%2$d秒</string>
+    <string name="tts_duration_min">%1$d分钟</string>
+    <string name="tts_duration_sec">%1$d秒</string>
+    <string name="tts_start">开始</string>
+    <string name="tts_group_ending_soon">第%1$d组训练即将结束</string>
+    <string name="tts_next_group_prepare">第%1$d组计划，准备开始</string>
+    <string name="tts_end">结束</string>
+    <string name="tts_all_done">%1$s训练，全部完成，辛苦了</string>
+    <string name="tts_all_done_named">%2$s，%1$s训练全部完成，辛苦了</string>
+</resources>

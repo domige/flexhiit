@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Shortcut icon for starting the #1 ranked plan: a solid-color circle with a
+  white glyph, using the same template as the ball shortcut icons. Author: Nancy Deng
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Gold circular base (same radius and filling as the other two icons) -->
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M12,2A10,10 0 1,0 12,22A10,10 0 1,0 12,2Z" />
+    <!-- One large centered white star -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,5.2l2.0,4.06 4.48,0.65 -3.24,3.16 0.77,4.46L12,15.42l-4.01,2.11 0.77,-4.46 -3.24,-3.16 4.48,-0.65z" />
+</vector>
