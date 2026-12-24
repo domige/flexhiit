@@ -14,6 +14,26 @@ Japanese** localization for both the UI and the text-to-speech coaching.
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/01-home.jpg" alt="Home screen with a workout plan card" width="208" />
+  <img src="docs/screenshots/02-plan-editor.jpg" alt="Plan editor with draggable set rows" width="208" />
+  <img src="docs/screenshots/03-settings.jpg" alt="Settings screen" width="208" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/04-shortcuts.jpg" alt="Long-press launcher shortcuts" width="190" />
+  <img src="docs/screenshots/05-floating-balls.jpg" alt="Workout and countdown floating balls over another app" width="250" />
+</p>
+
+1. **Home** — plan cards with start/edit actions, drag sorting and swipe gestures.
+2. **Plan editor** — per-set work/rest pickers, bulk apply and the daily start time.
+3. **Settings** — language, prep reminder, countdown target and update check.
+4. **Launcher shortcuts** — up to four dynamic shortcuts (two balls + top plans).
+5. **Floating balls** — the workout ball (`第 1/5 组`) and the target-time countdown ball shown over another app.
+
+---
+
 ## Features
 
 ### Training plans
@@ -69,9 +89,10 @@ Japanese** localization for both the UI and the text-to-speech coaching.
 
 ### System integration
 
-- Four dynamic launcher shortcuts: **Workout floating ball**, **Countdown
-  floating ball**, and **Start Top-1 / Top-2 plan** (the first two plans in
-  the user's drag-sort order).
+- Up to four dynamic launcher shortcuts: **Workout floating ball**,
+  **Countdown floating ball**, and **Start Top-1 / Top-2 plan** (the first
+  two plans in the user's drag-sort order; plan shortcuts only appear once
+  plans exist).
 - Global settings screen: pre-set preparation lead seconds, countdown target
   time picker, language switcher, custom training nickname, and an in-app
   **Check for updates** action.
@@ -84,12 +105,15 @@ Japanese** localization for both the UI and the text-to-speech coaching.
 
 ### Internationalization
 
-- UI and voice coaching support **中文 (Chinese, default)**, **English** and
+- UI and voice coaching support **中文 (Chinese)**, **English** and
   **日本語 (Japanese)**.
-- Switch at runtime from **Settings → Language**; the activity is recreated
-  through `AppCompatDelegate` per-app locales and the chosen language is
-  remembered for later launches and for the TTS engine. The TTS voice locale
-  follows the same preference dynamically.
+- On a fresh install the app **follows the system language**: an English or
+  Japanese system gets that language, and every other system locale falls
+  back to Simplified Chinese.
+- A fixed language can be chosen at runtime from **Settings → Language**
+  (including **Follow system** to revert). The activity is recreated through
+  `AppCompatDelegate` per-app locales, the choice is remembered for later
+  launches, and the TTS engine resolves the same effective locale dynamically.
 
 ---
 
@@ -139,9 +163,9 @@ bound-free started services and a small JSON store.
 ## Project structure
 
 ```
-WorkoutTimer/
+FlexHIIT/
 ├── build.gradle                 # Root Gradle config
-├── settings.gradle              # rootProject.name = "WorkoutTimer", :app
+├── settings.gradle              # rootProject.name = "FlexHIIT", :app
 ├── gradle.properties
 ├── LICENSE                      # MIT
 ├── README.md
@@ -152,7 +176,7 @@ WorkoutTimer/
         ├── java/com/flexhitt/app/   # 14 Kotlin source files
         └── res/
             ├── layout/          # Activities, list items, floating ball
-            ├── values/          # Default strings (中文), colors, themes
+            ├── values/          # Default strings (Simplified Chinese fallback), colors, themes
             ├── values-en/       # English strings
             ├── values-ja/       # Japanese strings
             ├── xml/             # locales_config.xml, file_paths.xml
@@ -175,7 +199,7 @@ WorkoutTimer/
 
 ### Android Studio
 
-1. Open the `WorkoutTimer/` directory in Android Studio.
+1. Open the `FlexHIIT/` directory in Android Studio.
 2. Let Gradle sync and install any missing SDK components.
 3. Select the `app` configuration and press **Run**, or use
    **Build → Build APK(s)**. The debug APK is written to
@@ -183,7 +207,7 @@ WorkoutTimer/
 
 ### Command line
 
-From the `WorkoutTimer/` directory with JDK 17 and the Android SDK configured
+From the `FlexHIIT/` directory with JDK 17 and the Android SDK configured
 (`local.properties` or `ANDROID_HOME`):
 
 ```bash
@@ -196,7 +220,7 @@ On Windows PowerShell the equivalent is:
 
 ```powershell
 $env:JAVA_HOME = "<path-to-jdk-17>"
-& "<path-to-gradle-8.4>\bin\gradle.bat" -p "<path-to>\WorkoutTimer" assembleDebug --no-daemon
+& "<path-to-gradle-8.4>\bin\gradle.bat" -p "<path-to>\FlexHIIT" assembleDebug --no-daemon
 ```
 
 ### Release signing
@@ -212,7 +236,7 @@ keystore passwords.
 
 | Permission | Why it is needed |
 | --- | --- |
-| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `FOREGROUND_SERVICE_SPECIAL_USE` | Keep the training timer and floating-ball services alive and show their persistent notifications. |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Run the timer and floating-ball foreground services and show their persistent notifications (the timer uses the `mediaPlayback` FGS type; the two ball services declare the `specialUse` type). |
 | `SYSTEM_ALERT_WINDOW` | Draw the two floating balls over other apps (granted through the system overlay-settings screen). |
 | `POST_NOTIFICATIONS` | Show foreground-service notifications on Android 13+. |
 | `VIBRATE` | Vibrate on the countdown target alarm. |
@@ -228,11 +252,14 @@ the device.
 ## Localization
 
 All user-facing copy lives in `res/values*/strings.xml`; layouts and Kotlin
-code only reference string resources. The in-app language switcher writes the
-selected tag (`zh`, `en`, `ja`) to `Store` and applies it with
-`AppCompatDelegate.setApplicationLocales(...)`. The TTS helper reads the same
-preference and selects `Locale.SIMPLIFIED_CHINESE`, `Locale.US` or
-`Locale.JAPANESE`.
+code only reference string resources. The stored preference is a language tag
+in `Store` — `""` (default, follow the system), `"zh"`, `"en"` or `"ja"`.
+`resolveLanguageTag()` maps the active system locale to `"en"` / `"ja"` when
+it matches and falls back to Simplified Chinese for every other language.
+An explicit choice is applied with
+`AppCompatDelegate.setApplicationLocales(...)`; selecting **Follow system**
+installs an empty locale list. The TTS helper resolves the same effective tag
+and selects `Locale.SIMPLIFIED_CHINESE`, `Locale.US` or `Locale.JAPANESE`.
 
 To add another language, create `res/values-<tag>/strings.xml` with the same
 key set and add the `<locale>` entry to `res/xml/locales_config.xml`.
@@ -242,7 +269,8 @@ key set and add the `<locale>` entry to `res/xml/locales_config.xml`.
 ## Updates and self-hosting
 
 **Settings → Check for updates** fetches a JSON manifest from
-`UpdateChecker.MANIFEST_URL`. The manifest schema is:
+`UpdateChecker.MANIFEST_URL` (a placeholder `https://example.com/...` URL in
+the open-source tree — replace it with your own). The manifest schema is:
 
 ```json
 {
@@ -250,7 +278,7 @@ key set and add the `<locale>` entry to `res/xml/locales_config.xml`.
   "versionName": "1.5",
   "apkUrl": "https://<your-host>/FlexHITT-1.5.apk",
   "downloadPage": "https://<your-host>/download.html",
-  "sizeBytes": 7517429,
+  "sizeBytes": 7519967,
   "sha256": "<apk-sha-256-hex>",
   "notes": "Release notes shown in the update dialog.",
   "publishedAt": "2026-12-24"
