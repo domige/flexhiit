@@ -176,7 +176,7 @@
     <string name="item_plan_meta_preview">3 sets · Daily 07:00 · About 10 min</string>
     <string name="item_plan_meta">%1$d sets · Daily %2$s · About %3$d min</string>
     <string name="item_plan_start">Start workout</string>
-    <string name="item_plan_running">Workout in progress…</string>
+    <string name="item_plan_running">In progress…</string>
     <string name="item_plan_edit">Edit plan</string>
 
     <!-- Workout floating ball -->

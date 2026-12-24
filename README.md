@@ -22,15 +22,17 @@ Japanese** localization for both the UI and the text-to-speech coaching.
   <img src="docs/screenshots/03-settings.jpg" alt="Settings screen" width="208" />
 </p>
 <p align="center">
+  <img src="docs/screenshots/06-home-ja.jpg" alt="Home screen in Japanese" width="208" />
   <img src="docs/screenshots/04-shortcuts.jpg" alt="Long-press launcher shortcuts" width="190" />
   <img src="docs/screenshots/05-floating-balls.jpg" alt="Workout and countdown floating balls over another app" width="250" />
 </p>
 
-1. **Home** — plan cards with start/edit actions, drag sorting and swipe gestures.
+1. **Home (English)** — plan cards with start/edit actions, drag sorting and swipe gestures; the start button stays on one line in every language.
 2. **Plan editor** — per-set work/rest pickers, bulk apply and the daily start time.
 3. **Settings** — language, prep reminder, countdown target and update check.
-4. **Launcher shortcuts** — up to four dynamic shortcuts (two balls + top plans).
-5. **Floating balls** — the workout ball (`第 1/5 组`) and the target-time countdown ball shown over another app.
+4. **Home (Japanese)** — same card with the full `トレーニング開始` / `プランを編集` labels on one line.
+5. **Launcher shortcuts** — up to four dynamic shortcuts (two balls + top plans).
+6. **Floating balls** — the workout ball (`第 1/5 组`) and the target-time countdown ball shown over another app.
 
 ---
 
@@ -236,7 +238,7 @@ keystore passwords.
 
 | Permission | Why it is needed |
 | --- | --- |
-| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Run the timer and floating-ball foreground services and show their persistent notifications (the timer uses the `mediaPlayback` FGS type; the two ball services declare the `specialUse` type). |
+| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `FOREGROUND_SERVICE_SPECIAL_USE` | Run the timer (`mediaPlayback` FGS type) and the two floating-ball services (`specialUse` FGS type) and show their persistent notifications; the special-use permission is required on Android 14 (API 34+). |
 | `SYSTEM_ALERT_WINDOW` | Draw the two floating balls over other apps (granted through the system overlay-settings screen). |
 | `POST_NOTIFICATIONS` | Show foreground-service notifications on Android 13+. |
 | `VIBRATE` | Vibrate on the countdown target alarm. |
@@ -274,11 +276,11 @@ the open-source tree — replace it with your own). The manifest schema is:
 
 ```json
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "apkUrl": "https://<your-host>/FlexHITT-1.5.apk",
+  "versionCode": 7,
+  "versionName": "1.6",
+  "apkUrl": "https://<your-host>/FlexHITT-1.6.apk",
   "downloadPage": "https://<your-host>/download.html",
-  "sizeBytes": 7519967,
+  "sizeBytes": 7520111,
   "sha256": "<apk-sha-256-hex>",
   "notes": "Release notes shown in the update dialog.",
   "publishedAt": "2026-12-24"
