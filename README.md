@@ -32,7 +32,7 @@ Japanese** localization for both the UI and the text-to-speech coaching.
 3. **Settings** — language, prep reminder, countdown target and update check.
 4. **Home (Japanese)** — same card with the full `トレーニング開始` / `プランを編集` labels on one line.
 5. **Launcher shortcuts** — up to four dynamic shortcuts (two balls + top plans).
-6. **Floating balls** — the workout ball (`第 1/5 组`) and the target-time countdown ball shown over another app.
+6. **Floating balls** — the workout ball during a rest phase (`休息 3/5 · 03:32`; while a set is running it shows `第 1/5 组` with the remaining seconds) and the target-time countdown ball (`距19:00 · 08:26:29`) floating over the launcher.
 
 ---
 
