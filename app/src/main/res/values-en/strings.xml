@@ -75,6 +75,7 @@
     <string name="settings_prep_invalid">Please enter a value from 0 to 300 seconds</string>
     <string name="settings_prep_saved_on">Saved: reminder %1$d seconds before start</string>
     <string name="settings_prep_saved_off">Saved: pre-start reminder disabled</string>
+    <string name="settings_prep_unit">sec</string>
 
     <string name="settings_countdown_title">⏰ Countdown ball default target</string>
     <string name="settings_target_preview">Default target: 19:00</string>

@@ -187,37 +187,44 @@
                         android:textColor="@color/brand_text_sub"
                         android:layout_marginBottom="10dp" />
 
+                    <!-- Wheel number dial: scroll 0..300 seconds instead of typing -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
 
-                        <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        <!-- Range 0..300, initial value and wrap behavior are bound in SettingsActivity -->
+                        <NumberPicker
+                            android:id="@+id/pickerPrepSecSettings"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="152dp"
                             android:layout_weight="1"
-                            android:textColorHint="@color/brand_text_sub"
-                            app:boxStrokeColor="@color/brand_outline"
-                            android:hint="@string/settings_prep_hint">
+                            android:descendantFocusability="blocksDescendants"
+                            android:overScrollMode="never"
+                            android:textColor="@color/brand_text"
+                            android:textSize="21sp"
+                            android:contentDescription="@string/settings_prep_hint" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/inputPrepSecSettings"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/brand_text"
-                                android:inputType="number" />
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnSavePrepSettings"
+                        <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="@string/common_save"
-                            app:cornerRadius="24dp" />
+                            android:layout_marginStart="4dp"
+                            android:layout_marginEnd="12dp"
+                            android:text="@string/settings_prep_unit"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/brand_text" />
                     </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSavePrepSettings"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/common_save"
+                        app:cornerRadius="24dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

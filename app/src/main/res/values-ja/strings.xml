@@ -75,6 +75,7 @@
     <string name="settings_prep_invalid">0〜300 の秒数を入力してください</string>
     <string name="settings_prep_saved_on">保存しました：開始 %1$d 秒前にリマインド</string>
     <string name="settings_prep_saved_off">保存しました：開始前リマインダーはオフです</string>
+    <string name="settings_prep_unit">秒</string>
 
     <string name="settings_countdown_title">⏰ カウントダウンボールの既定目標</string>
     <string name="settings_target_preview">既定の目標：19:00</string>

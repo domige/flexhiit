@@ -80,6 +80,15 @@
             android:shadowDy="0"
             android:shadowRadius="28" />
 
+        <!-- Elegant animated ECG pulse travelling along the timer ring -->
+        <com.flexhiit.app.EcgRingView
+            android:id="@+id/ecgRing"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false"
+            android:importantForAccessibility="no" />
+
         <!-- Bright clockwise sweep drawn while the user long-presses to confirm ending -->
         <com.flexhiit.app.EndHoldArcView
             android:id="@+id/endHoldArc"

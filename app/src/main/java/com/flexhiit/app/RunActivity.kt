@@ -12,6 +12,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
 import android.os.Build
@@ -23,6 +24,7 @@ import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.view.animation.LinearInterpolator
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
@@ -30,6 +32,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.doOnLayout
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlin.math.cos
+import kotlin.math.exp
+import kotlin.math.sin
 
 /**
  * Run screen: large countdown readout, phase label, set progress and motivational hint,
@@ -53,6 +58,7 @@ class RunActivity : AppCompatActivity() {
     private lateinit var tvDialHint: TextView
     private lateinit var timerDial: View
     private lateinit var endArc: EndHoldArcView
+    private lateinit var ecgRing: EcgRingView
     private lateinit var gestureDetector: GestureDetector
 
     private var paused = false
@@ -142,6 +148,7 @@ class RunActivity : AppCompatActivity() {
         tvDialHint = findViewById(R.id.tvDialHint)
         timerDial = findViewById(R.id.timerDial)
         endArc = findViewById(R.id.endHoldArc)
+        ecgRing = findViewById(R.id.ecgRing)
 
         planId = intent.getLongExtra(EXTRA_PLAN_ID, -1L)
         plan = Store.loadPlans(this).firstOrNull { it.id == planId }
@@ -285,6 +292,7 @@ class RunActivity : AppCompatActivity() {
         if (!::timerDial.isInitialized) return
         if (endArmed) return // The long-press hint owns the label while the end arc is showing
         timerDial.animate().alpha(if (paused) 0.72f else 1f).setDuration(160).start()
+        if (::ecgRing.isInitialized) ecgRing.setRunning(!paused)
         tvDialHint.text = if (paused) {
             getString(R.string.run_dial_paused)
         } else {
@@ -438,5 +446,184 @@ class EndHoldArcView @JvmOverloads constructor(
             // Start at 12 o'clock (-90 degrees) and sweep clockwise
             canvas.drawArc(rect, -90f, 360f * progress, false, arcPaint)
         }
+    }
+}
+
+/**
+ * ECG-style ornament that travels along the timer ring.
+ *
+ * A short P-Q-R-S-T heartbeat trace is mapped onto an arc-length window of the circle and
+ * glides clockwise once per revolution; the R spike carries a soft glowing pulse dot.
+ * The view is decoration-only (it never consumes touch input), freezes while the workout
+ * is paused, and renders a single static trace when system animations are disabled.
+ *
+ * @author Nancy Deng
+ */
+class EcgRingView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : View(context, attrs, defStyleAttr) {
+
+    private val density = resources.displayMetrics.density
+    private fun dp(value: Float) = value * density
+
+    // Center of the orange ring stroke in bg_timer_ring: 10dp item inset + 3dp stroke / 2.
+    private val ringInset = dp(11.5f)
+
+    // Radial height of the R spike; the whole waveform stays inside the 300dp dial.
+    private val waveAmp = dp(9f)
+
+    // Fraction of the circumference occupied by one heartbeat window.
+    private val windowFraction = 0.22f
+
+    // Seconds for the heartbeat window to travel one full turn.
+    private val revolutionSec = 5.2f
+
+    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+        strokeWidth = dp(5.5f)
+        color = Color.parseColor("#59FF6A1A")
+    }
+
+    private val tracePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+        strokeWidth = dp(2f)
+        color = Color.parseColor("#FFF7EE")
+        setShadowLayer(dp(7f), 0f, 0f, Color.parseColor("#B3FF7A1F"))
+    }
+
+    private val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = Color.parseColor("#33FF8A3D")
+    }
+
+    private val corePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = Color.WHITE
+        setShadowLayer(dp(10f), 0f, 0f, Color.parseColor("#E6FF5A1F"))
+    }
+
+    private val tracePath = Path()
+
+    /** Head/centre position of the travelling window, in 0..1 turns. */
+    private var phase = 0.08f
+    private var animator: ValueAnimator? = null
+    private var running = true
+
+    init {
+        // shadowLayer blurred glow is most reliable with a software layer.
+        setLayerType(LAYER_TYPE_SOFTWARE, null)
+        isClickable = false
+        isFocusable = false
+    }
+
+    /** Freeze the ornament (workout paused) or resume its clockwise glide. */
+    fun setRunning(value: Boolean) {
+        if (running == value) return
+        running = value
+        if (isAttachedToWindow) {
+            if (value) startAnimation() else stopAnimation()
+        }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (running) startAnimation()
+    }
+
+    override fun onDetachedFromWindow() {
+        stopAnimation()
+        super.onDetachedFromWindow()
+    }
+
+    private fun startAnimation() {
+        if (animator?.isRunning == true) return
+        val scale = Settings.Global.getFloat(
+            context.contentResolver,
+            Settings.Global.ANIMATOR_DURATION_SCALE,
+            1f
+        )
+        if (scale == 0f) {
+            // Accessibility: animations off -> show one static heartbeat trace.
+            invalidate()
+            return
+        }
+        animator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = (revolutionSec * 1000f / scale).toLong()
+            repeatCount = ValueAnimator.INFINITE
+            interpolator = LinearInterpolator()
+            addUpdateListener { animation ->
+                phase = animation.animatedValue as Float
+                invalidate()
+            }
+            start()
+        }
+    }
+
+    private fun stopAnimation() {
+        animator?.cancel()
+        animator = null
+    }
+
+    /** One P-Q-R-S-T cycle over x in 0..1; returns signed radial displacement (-1..1). */
+    private fun ecg(x: Float): Float {
+        if (x < 0f || x > 1f) return 0f
+        var v = 0f
+        v += gauss(x, 0.180f, 0.030f, 0.16f)  // P wave
+        v += gauss(x, 0.375f, 0.010f, -0.16f) // Q dip
+        v += gauss(x, 0.420f, 0.008f, 1.00f)  // R spike
+        v += gauss(x, 0.462f, 0.012f, -0.30f) // S dip
+        v += gauss(x, 0.700f, 0.052f, 0.26f)  // T wave
+        return v
+    }
+
+    private fun gauss(x: Float, center: Float, width: Float, amplitude: Float): Float {
+        val d = (x - center) / width
+        return amplitude * exp(-0.5f * d * d)
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val w = width.toFloat()
+        val h = height.toFloat()
+        if (w <= 0f || h <= 0f) return
+
+        val cx = w / 2f
+        val cy = h / 2f
+        val radius = minOf(w, h) / 2f - ringInset
+
+        val twoPi = (2.0 * Math.PI).toFloat()
+        val windowAngle = windowFraction * twoPi
+        // Window centre travels clockwise with phase, starting near 12 o'clock.
+        val centerAngle = (-Math.PI / 2.0).toFloat() + phase * twoPi
+        val startAngle = centerAngle - windowAngle / 2f
+
+        val samples = 160
+        tracePath.reset()
+        for (i in 0..samples) {
+            val x = i.toFloat() / samples
+            val angle = startAngle + x * windowAngle
+            val r = radius + waveAmp * ecg(x)
+            val px = cx + cos(angle) * r
+            val py = cy + sin(angle) * r
+            if (i == 0) tracePath.moveTo(px, py) else tracePath.lineTo(px, py)
+        }
+
+        // Soft wide orange glow underneath the crisp warm-white trace.
+        canvas.drawPath(tracePath, glowPaint)
+        canvas.drawPath(tracePath, tracePaint)
+
+        // Glowing pulse dot riding the R spike (x = 0.42 in the ECG window).
+        val rAngle = startAngle + 0.420f * windowAngle
+        val rr = radius + waveAmp * ecg(0.420f)
+        val dotX = cx + cos(rAngle) * rr
+        val dotY = cy + sin(rAngle) * rr
+        canvas.drawCircle(dotX, dotY, dp(7f), haloPaint)
+        canvas.drawCircle(dotX, dotY, dp(2.6f), corePaint)
     }
 }

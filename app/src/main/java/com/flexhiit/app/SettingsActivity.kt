@@ -6,10 +6,14 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.view.MotionEvent
+import android.widget.EditText
+import android.widget.NumberPicker
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
@@ -95,12 +99,24 @@ class SettingsActivity : AppCompatActivity() {
                 .show()
         }
 
-        // —— Next-set prep reminder seconds ——
-        val prepInput = findViewById<TextInputEditText>(R.id.inputPrepSecSettings)
-        prepInput.setText(Store.getPrepSec(this).toString())
+        // —— Next-set prep reminder seconds (wheel number dial, 0..300) ——
+        val prepPicker = findViewById<NumberPicker>(R.id.pickerPrepSecSettings)
+        prepPicker.minValue = 0
+        prepPicker.maxValue = 300
+        prepPicker.value = Store.getPrepSec(this).coerceIn(0, 300)
+        prepPicker.wrapSelectorWheel = false
+        prepPicker.descendantFocusability = NumberPicker.FOCUS_BLOCK_DESCENDANTS
+        styleWheelText(prepPicker)
+        // The picker lives inside a ScrollView: keep vertical drags on the wheel.
+        prepPicker.setOnTouchListener { v, event ->
+            if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+                v.parent?.requestDisallowInterceptTouchEvent(true)
+            }
+            false
+        }
         findViewById<MaterialButton>(R.id.btnSavePrepSettings).setOnClickListener {
-            val v = prepInput.text?.toString()?.trim()?.toIntOrNull()
-            if (v == null || v < 0 || v > 300) {
+            val v = prepPicker.value
+            if (v < 0 || v > 300) {
                 Toast.makeText(this, R.string.settings_prep_invalid, Toast.LENGTH_SHORT).show()
             } else {
                 Store.setPrepSec(this, v)
@@ -182,6 +198,18 @@ class SettingsActivity : AppCompatActivity() {
         }
         // In-app download + install flow (no browser redirect)
         UpdateInstaller.showUpdateDialog(this, info)
+    }
+
+    /**
+     * Keep the wheel's editable center value readable on the translucent dark card.
+     * The canvas-drawn wheel numbers inherit the XML [android.textColor] attribute;
+     * the internal [EditText] is pinned here as well for API levels where it does not.
+     */
+    private fun styleWheelText(picker: NumberPicker) {
+        val textColor = ContextCompat.getColor(this, R.color.brand_text)
+        for (i in 0 until picker.childCount) {
+            (picker.getChildAt(i) as? EditText)?.setTextColor(textColor)
+        }
     }
 
     private fun refreshTargetLabel() {

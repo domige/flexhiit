@@ -51,7 +51,7 @@
     <string name="shortcut_overlay_denied">未授予悬浮窗权限，无法打开悬浮球</string>
 
     <!-- Settings screen -->
-    <string name="settings_title">全局设置</string>
+    <string name="settings_title">设置</string>
     <string name="settings_language_title">🌐 语言</string>
     <string name="settings_language_change">切换语言</string>
 
@@ -75,6 +75,7 @@
     <string name="settings_prep_invalid">请输入 0-300 的秒数</string>
     <string name="settings_prep_saved_on">已保存：开始前 %1$d 秒提醒</string>
     <string name="settings_prep_saved_off">已保存：开始前提醒已关闭</string>
+    <string name="settings_prep_unit">秒</string>
 
     <string name="settings_countdown_title">⏰ 倒计时悬浮球默认目标</string>
     <string name="settings_target_preview">默认目标时间：19:00</string>
