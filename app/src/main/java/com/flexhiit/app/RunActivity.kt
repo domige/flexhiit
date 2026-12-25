@@ -12,11 +12,13 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.RadialGradient
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.AttributeSet
 import android.view.GestureDetector
@@ -32,9 +34,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.doOnLayout
 import java.util.Locale
 import java.util.concurrent.TimeUnit
-import kotlin.math.cos
 import kotlin.math.exp
-import kotlin.math.sin
+import kotlin.math.sqrt
 
 /**
  * Run screen: large countdown readout, phase label, set progress and motivational hint,
@@ -58,7 +59,7 @@ class RunActivity : AppCompatActivity() {
     private lateinit var tvDialHint: TextView
     private lateinit var timerDial: View
     private lateinit var endArc: EndHoldArcView
-    private lateinit var ecgRing: EcgRingView
+    private lateinit var ecgRing: EcgLineView
     private lateinit var gestureDetector: GestureDetector
 
     private var paused = false
@@ -450,16 +451,17 @@ class EndHoldArcView @JvmOverloads constructor(
 }
 
 /**
- * ECG-style ornament that travels along the timer ring.
+ * Horizontal ECG / heartbeat-line ornament crossing the timer ring from left arc to
+ * right arc, with a single sharp lightning-like QRS complex at the centre.
  *
- * A short P-Q-R-S-T heartbeat trace is mapped onto an arc-length window of the circle and
- * glides clockwise once per revolution; the R spike carries a soft glowing pulse dot.
- * The view is decoration-only (it never consumes touch input), freezes while the workout
- * is paused, and renders a single static trace when system animations are disabled.
+ * The trace sits in the free band just below the large timer readout so it never fights
+ * the digits. A warm comet light travels along the line while the QRS spikes with a
+ * lub-dub heartbeat envelope (~72 BPM). Decoration-only: it consumes no touch input,
+ * freezes while the workout is paused and renders one static trace when animations are off.
  *
  * @author Nancy Deng
  */
-class EcgRingView @JvmOverloads constructor(
+class EcgLineView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
@@ -468,61 +470,70 @@ class EcgRingView @JvmOverloads constructor(
     private val density = resources.displayMetrics.density
     private fun dp(value: Float) = value * density
 
-    // Center of the orange ring stroke in bg_timer_ring: 10dp item inset + 3dp stroke / 2.
+    // Ring stroke centre matches bg_timer_ring / EndHoldArcView (10dp inset + 3dp / 2).
     private val ringInset = dp(11.5f)
 
-    // Radial height of the R spike; the whole waveform stays inside the 300dp dial.
-    private val waveAmp = dp(9f)
+    // Baseline as a fraction of the 300dp dial height: inside the lower free band,
+    // clear of the auto-sized timer digits on every density.
+    private val baselineFraction = 0.72f
 
-    // Fraction of the circumference occupied by one heartbeat window.
-    private val windowFraction = 0.22f
+    // QRS R-spike height; it breathes slightly with each heartbeat.
+    private val rAmplitude = dp(28f)
 
-    // Seconds for the heartbeat window to travel one full turn.
-    private val revolutionSec = 5.2f
+    // One lub-dub cycle (~72 BPM) and one left-to-right comet travel.
+    private val beatPeriodSec = 0.833f
+    private val cometPeriodSec = 2.1f
 
     private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
-        strokeWidth = dp(5.5f)
-        color = Color.parseColor("#59FF6A1A")
+        strokeWidth = dp(7f)
+        color = Color.parseColor("#4DFF7A1F")
     }
 
     private val tracePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
-        strokeWidth = dp(2f)
-        color = Color.parseColor("#FFF7EE")
-        setShadowLayer(dp(7f), 0f, 0f, Color.parseColor("#B3FF7A1F"))
+        strokeWidth = dp(2.4f)
+        color = Color.parseColor("#FFF8F0")
+        setShadowLayer(dp(9f), 0f, 0f, Color.parseColor("#CCFF7A1F"))
+    }
+
+    private val cometTrailPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+        strokeWidth = dp(3.2f)
+        color = Color.parseColor("#FFFFFFFF")
+        setShadowLayer(dp(10f), 0f, 0f, Color.parseColor("#FFFF8A2A"))
     }
 
     private val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = Color.parseColor("#33FF8A3D")
     }
 
     private val corePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
         color = Color.WHITE
-        setShadowLayer(dp(10f), 0f, 0f, Color.parseColor("#E6FF5A1F"))
+        setShadowLayer(dp(8f), 0f, 0f, Color.parseColor("#FFFFB066"))
     }
 
     private val tracePath = Path()
-
-    /** Head/centre position of the travelling window, in 0..1 turns. */
-    private var phase = 0.08f
+    private val trailPath = Path()
     private var animator: ValueAnimator? = null
     private var running = true
+    private var startUptimeMs = SystemClock.uptimeMillis()
 
     init {
-        // shadowLayer blurred glow is most reliable with a software layer.
+        // Blurred orange glow and shadow layers are most reliable with a software layer.
         setLayerType(LAYER_TYPE_SOFTWARE, null)
         isClickable = false
         isFocusable = false
     }
 
-    /** Freeze the ornament (workout paused) or resume its clockwise glide. */
+    /** Freeze the heartbeat line (workout paused) or resume the ambient animation. */
     fun setRunning(value: Boolean) {
         if (running == value) return
         running = value
@@ -549,18 +560,14 @@ class EcgRingView @JvmOverloads constructor(
             1f
         )
         if (scale == 0f) {
-            // Accessibility: animations off -> show one static heartbeat trace.
             invalidate()
             return
         }
+        // A lightweight ticker; every frame derives all phase values from the clock.
         animator = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = (revolutionSec * 1000f / scale).toLong()
+            duration = 16L
             repeatCount = ValueAnimator.INFINITE
-            interpolator = LinearInterpolator()
-            addUpdateListener { animation ->
-                phase = animation.animatedValue as Float
-                invalidate()
-            }
+            addUpdateListener { invalidate() }
             start()
         }
     }
@@ -570,60 +577,121 @@ class EcgRingView @JvmOverloads constructor(
         animator = null
     }
 
-    /** One P-Q-R-S-T cycle over x in 0..1; returns signed radial displacement (-1..1). */
-    private fun ecg(x: Float): Float {
-        if (x < 0f || x > 1f) return 0f
-        var v = 0f
-        v += gauss(x, 0.180f, 0.030f, 0.16f)  // P wave
-        v += gauss(x, 0.375f, 0.010f, -0.16f) // Q dip
-        v += gauss(x, 0.420f, 0.008f, 1.00f)  // R spike
-        v += gauss(x, 0.462f, 0.012f, -0.30f) // S dip
-        v += gauss(x, 0.700f, 0.052f, 0.26f)  // T wave
-        return v
+    private fun gauss(u: Float, center: Float, width: Float, amplitude: Float): Float {
+        val d = (u - center) / width
+        return amplitude * exp(-0.5f * d * d)
     }
 
-    private fun gauss(x: Float, center: Float, width: Float, amplitude: Float): Float {
-        val d = (x - center) / width
-        return amplitude * exp(-0.5f * d * d)
+    /**
+     * ECG deflection (px) at normalized chord position [u] in 0..1:
+     * flat lead-in, small P wave, Q dip, tall sharp R spike (lightning-like),
+     * S dip and a broader T wave. [rScale] makes the R spike breathe with the beat.
+     */
+    private fun ecgOffset(u: Float, rScale: Float): Float {
+        var v = 0f
+        v += gauss(u, 0.300f, 0.020f, rAmplitude * 0.16f)  // P
+        v += gauss(u, 0.452f, 0.006f, -rAmplitude * 0.24f) // Q
+        v += gauss(u, 0.500f, 0.0055f, rAmplitude * rScale) // R (sharp bolt)
+        v += gauss(u, 0.548f, 0.008f, -rAmplitude * 0.34f) // S
+        v += gauss(u, 0.715f, 0.032f, rAmplitude * 0.24f)   // T
+        return v
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val w = width.toFloat()
-        val h = height.toFloat()
-        if (w <= 0f || h <= 0f) return
+        val vw = width.toFloat()
+        val vh = height.toFloat()
+        if (vw <= 0f || vh <= 0f) return
 
-        val cx = w / 2f
-        val cy = h / 2f
-        val radius = minOf(w, h) / 2f - ringInset
+        val cx = vw / 2f
+        val cy = vh / 2f
+        val ringR = minOf(vw, vh) / 2f - ringInset
+        val baseY = vh * baselineFraction
+        val dy = baseY - cy
+        val halfChordSq = ringR * ringR - dy * dy
+        if (halfChordSq <= 0f) return
+        val halfChord = sqrt(halfChordSq)
+        val xL = cx - halfChord
+        val chordW = halfChord * 2f
 
-        val twoPi = (2.0 * Math.PI).toFloat()
-        val windowAngle = windowFraction * twoPi
-        // Window centre travels clockwise with phase, starting near 12 o'clock.
-        val centerAngle = (-Math.PI / 2.0).toFloat() + phase * twoPi
-        val startAngle = centerAngle - windowAngle / 2f
+        val scale = Settings.Global.getFloat(
+            context.contentResolver,
+            Settings.Global.ANIMATOR_DURATION_SCALE,
+            1f
+        )
+        val t = if (scale == 0f) 0.06f else (SystemClock.uptimeMillis() - startUptimeMs) / 1000f
 
-        val samples = 160
+        // Lub-dub heartbeat envelope: strong thump then a softer echo.
+        val bp = (t % beatPeriodSec) / beatPeriodSec
+        val beat = (
+            gauss(bp, 0.05f, 0.045f, 1f) +
+                gauss(bp, 0.23f, 0.060f, 0.5f)
+            ).coerceAtMost(1.25f)
+        val rScale = 1f + 0.12f * beat
+
+        // Rebuild the full trace path (sampled densely enough for the narrow R spike).
+        val samples = 320
         tracePath.reset()
         for (i in 0..samples) {
-            val x = i.toFloat() / samples
-            val angle = startAngle + x * windowAngle
-            val r = radius + waveAmp * ecg(x)
-            val px = cx + cos(angle) * r
-            val py = cy + sin(angle) * r
-            if (i == 0) tracePath.moveTo(px, py) else tracePath.lineTo(px, py)
+            val u = i.toFloat() / samples
+            val x = xL + u * chordW
+            val y = baseY - ecgOffset(u, rScale)
+            if (i == 0) tracePath.moveTo(x, y) else tracePath.lineTo(x, y)
         }
 
-        // Soft wide orange glow underneath the crisp warm-white trace.
+        // Wide soft glow under the crisp trace, brightening on each beat.
+        glowPaint.alpha = (40 + 46 * beat).toInt().coerceIn(0, 110)
         canvas.drawPath(tracePath, glowPaint)
+        tracePaint.alpha = 235
         canvas.drawPath(tracePath, tracePaint)
 
-        // Glowing pulse dot riding the R spike (x = 0.42 in the ECG window).
-        val rAngle = startAngle + 0.420f * windowAngle
-        val rr = radius + waveAmp * ecg(0.420f)
-        val dotX = cx + cos(rAngle) * rr
-        val dotY = cy + sin(rAngle) * rr
-        canvas.drawCircle(dotX, dotY, dp(7f), haloPaint)
-        canvas.drawCircle(dotX, dotY, dp(2.6f), corePaint)
+        // Heartbeat halo at the R-spike tip.
+        val rTipX = xL + 0.500f * chordW
+        val rTipY = baseY - ecgOffset(0.500f, rScale)
+        val haloR = dp(9f) + dp(7f) * beat
+        val haloAlpha = (26 + 92 * beat).toInt().coerceIn(0, 150)
+        haloPaint.shader = RadialGradient(
+            rTipX, rTipY, haloR,
+            intArrayOf(
+                Color.argb(haloAlpha, 255, 138, 42),
+                Color.argb((haloAlpha * 0.35f).toInt(), 255, 91, 15),
+                Color.argb(0, 255, 91, 15)
+            ),
+            floatArrayOf(0f, 0.45f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawCircle(rTipX, rTipY, haloR, haloPaint)
+
+        // Comet light travelling left -> right along the trace, with a short bright trail.
+        val cometU = (t / cometPeriodSec) % 1f
+        val trailLenU = 0.075f
+        trailPath.reset()
+        var first = true
+        val trailSteps = 16
+        for (k in 0..trailSteps) {
+            val u = (cometU - trailLenU * (trailSteps - k) / trailSteps).coerceIn(0f, 1f)
+            val x = xL + u * chordW
+            val y = baseY - ecgOffset(u, rScale)
+            if (first) {
+                trailPath.moveTo(x, y)
+                first = false
+            } else {
+                trailPath.lineTo(x, y)
+            }
+        }
+        cometTrailPaint.alpha = 220
+        canvas.drawPath(trailPath, cometTrailPaint)
+
+        val cometX = xL + cometU * chordW
+        val cometY = baseY - ecgOffset(cometU, rScale)
+        canvas.drawCircle(cometX, cometY, dp(6.5f), haloPaint.also {
+            it.shader = RadialGradient(
+                cometX, cometY, dp(6.5f),
+                intArrayOf(Color.argb(150, 255, 176, 102), Color.argb(0, 255, 138, 42)),
+                null, Shader.TileMode.CLAMP
+            )
+        })
+        corePaint.alpha = 255
+        canvas.drawCircle(cometX, cometY, dp(2.8f), corePaint)
     }
 }

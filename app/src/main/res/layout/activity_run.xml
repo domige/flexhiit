@@ -80,8 +80,8 @@
             android:shadowDy="0"
             android:shadowRadius="28" />
 
-        <!-- Elegant animated ECG pulse travelling along the timer ring -->
-        <com.flexhiit.app.EcgRingView
+        <!-- Horizontal heartbeat/ECG line crossing the timer ring, with pulse animation -->
+        <com.flexhiit.app.EcgLineView
             android:id="@+id/ecgRing"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
