@@ -223,9 +223,9 @@
     <string name="channel_countdown_ball_desc">目標時刻カウントダウンフローティングボールの常駐通知</string>
     <string name="notif_countdown_ball_running">カウントダウンフローティングボール実行中</string>
 
-    <!-- Foreground service special-use subtypes (shown by the system) -->
-    <string name="fgs_workout_subtype">他のアプリの上にトレーニング計時フローティングボールを表示します</string>
-    <string name="fgs_countdown_subtype">他のアプリの上に目標時刻カウントダウンフローティングボールを表示します</string>
+    <!-- fgs_workout_subtype / fgs_countdown_subtype live only in the default
+         values/strings.xml: they are referenced from AndroidManifest, which
+         cannot vary by configuration. -->
 
     <!-- Crash screen and crash log header -->
     <string name="crash_log_header">=== クラッシュ時刻: %1$s ===</string>

@@ -8,26 +8,29 @@ import java.net.URL
 /**
  * Online version checker for FlexHIIT.
  *
- * Self-host your release manifest and set [MANIFEST_URL] to it before shipping.
+ * The official manifest lives in this repository at
+ * `update/flexhiit-version.json` and is served raw from GitHub; the APK itself
+ * is a GitHub Releases asset. Forks should point [MANIFEST_URL] at their own
+ * manifest.
  * Manifest example:
  * {
- *   "versionCode": 6,
- *   "versionName": "1.5",
- *   "apkUrl": "https://<your-host>/FlexHIIT-1.5.apk",
- *   "downloadPage": "https://<your-host>/download.html",
+ *   "versionCode": 8,
+ *   "versionName": "1.7",
+ *   "apkUrl": "https://github.com/domige/flexhiit/releases/download/v1.7/FlexHIIT-1.7.apk",
+ *   "downloadPage": "https://github.com/domige/flexhiit/releases/latest",
  *   "sizeBytes": 7517429,
  *   "sha256": "...",
  *   "notes": "What is new in this release...",
- *   "publishedAt": "2026-12-24"
+ *   "publishedAt": "2026-12-27"
  * }
  *
  * @author Nancy Deng
  */
 object UpdateChecker {
 
-    /** TODO: replace with your own hosted version-manifest URL. */
+    /** Official GitHub-hosted version manifest (raw file on `main`). */
     const val MANIFEST_URL =
-        "https://example.com/flexhiit-version.json"
+        "https://raw.githubusercontent.com/domige/flexhiit/main/update/flexhiit-version.json"
 
     data class UpdateInfo(
         val versionCode: Int,

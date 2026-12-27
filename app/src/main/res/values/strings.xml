@@ -223,9 +223,11 @@
     <string name="channel_countdown_ball_desc">目标时间点倒计时悬浮球常驻通知</string>
     <string name="notif_countdown_ball_running">倒计时悬浮球运行中</string>
 
-    <!-- Foreground service special-use subtypes (shown by the system) -->
-    <string name="fgs_workout_subtype">在其他应用上层显示训练计时悬浮球</string>
-    <string name="fgs_countdown_subtype">在其他应用上层显示目标时间点倒计时悬浮球</string>
+    <!-- Foreground service special-use subtypes (shown by the system).
+         Referenced from AndroidManifest, which cannot vary by configuration,
+         so these two strings are intentionally not translated. -->
+    <string name="fgs_workout_subtype" translatable="false">在其他应用上层显示训练计时悬浮球</string>
+    <string name="fgs_countdown_subtype" translatable="false">在其他应用上层显示目标时间点倒计时悬浮球</string>
 
     <!-- Crash screen and crash log header -->
     <string name="crash_log_header">=== 崩溃时间: %1$s ===</string>

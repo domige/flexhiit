@@ -223,9 +223,9 @@
     <string name="channel_countdown_ball_desc">Persistent notification for the target-time countdown floating ball</string>
     <string name="notif_countdown_ball_running">Countdown floating ball is running</string>
 
-    <!-- Foreground service special-use subtypes (shown by the system) -->
-    <string name="fgs_workout_subtype">Shows the workout timer floating ball above other apps</string>
-    <string name="fgs_countdown_subtype">Shows the target-time countdown floating ball above other apps</string>
+    <!-- fgs_workout_subtype / fgs_countdown_subtype live only in the default
+         values/strings.xml: they are referenced from AndroidManifest, which
+         cannot vary by configuration. -->
 
     <!-- Crash screen and crash log header -->
     <string name="crash_log_header">=== Crash time: %1$s ===</string>

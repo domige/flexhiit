@@ -1,0 +1,10 @@
+{
+  "versionCode": 8,
+  "versionName": "1.7",
+  "apkUrl": "https://github.com/domige/flexhiit/releases/download/v1.7/FlexHIIT-1.7.apk",
+  "downloadPage": "https://github.com/domige/flexhiit/releases/latest",
+  "sizeBytes": 6144946,
+  "sha256": "c500e6188032a0ff1e64c4863d4e71bcecdb8c42ccf3ff67861b81573fc94d16",
+  "notes": "GitHub 首个开源发行版 FlexHIIT v1.7：\n• 设置页标题简化为「设置」\n• 「下一组准备提醒」改为 0–300 秒滚轮数字拨盘\n• 训练计时圆环新增横穿圆环的心电图心率动效\n• 新增应用内在线更新：直接从 GitHub Releases 下载并校验安装新版 APK",
+  "publishedAt": "2026-12-27"
+}

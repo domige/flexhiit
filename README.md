@@ -11,6 +11,16 @@ Japanese** localization for both the UI and the text-to-speech coaching.
 - **License:** MIT (see [LICENSE](./LICENSE))
 - **Language:** Kotlin, Android SDK 34, min SDK 24 (Android 7.0)
 - **Package:** `com.flexhiit.app`
+- **Download:** [GitHub Releases](https://github.com/domige/flexhiit/releases/latest) (`FlexHIIT-<version>.apk`)
+
+## Install & in-app updates
+
+Download the latest signed APK from [GitHub Releases](https://github.com/domige/flexhiit/releases/latest)
+and sideload it. From then on the app keeps itself up to date: on launch (and
+under **Settings → Check for updates**) it reads the version manifest at
+`update/flexhiit-version.json` in this repository, shows the release notes when
+a newer `versionCode` exists, downloads the APK from the matching GitHub
+Release, verifies its SHA-256 and hands it to the system installer.
 
 ---
 
@@ -227,10 +237,26 @@ $env:JAVA_HOME = "<path-to-jdk-17>"
 
 ### Release signing
 
-The project ships with the default debug signing config for direct sideload
-distribution. To publish your own release build, create a keystore and add a
-standard `signingConfigs.release` block in `app/build.gradle`; do not commit
-keystore passwords.
+Release builds are signed with the FlexHIIT release key through
+`signingConfigs.release` in `app/build.gradle`. The key location and passwords
+are read from `keystore.properties` at the project root (git-ignored):
+
+```properties
+storeFile=keystore/flexhiit-release.jks
+storePassword=<password>
+keyAlias=flexhiit
+keyPassword=<password>
+```
+
+```bash
+gradle assembleRelease   # signed APK -> app/build/outputs/apk/release/app-release.apk
+```
+
+Keep the keystore file and `keystore.properties` backed up and never commit
+them: every future release must be signed with the same key, otherwise Android
+refuses to install it over an existing copy. Without `keystore.properties`
+(e.g. in a fresh clone) `gradle assembleRelease` still runs but produces an
+unsigned APK; debug builds are unaffected.
 
 ---
 
@@ -270,27 +296,48 @@ key set and add the `<locale>` entry to `res/xml/locales_config.xml`.
 
 ## Updates and self-hosting
 
-**Settings → Check for updates** fetches a JSON manifest from
-`UpdateChecker.MANIFEST_URL` (a placeholder `https://example.com/...` URL in
-the open-source tree — replace it with your own). The manifest schema is:
+**Settings → Check for updates** (plus a silent check shortly after launch)
+fetches a JSON manifest from `UpdateChecker.MANIFEST_URL`. In the official
+repository it points to the manifest committed next to the source and served
+raw by GitHub:
+
+`https://raw.githubusercontent.com/domige/flexhiit/main/update/flexhiit-version.json`
+
+The manifest schema is:
 
 ```json
 {
-  "versionCode": 7,
-  "versionName": "1.6",
-  "apkUrl": "https://<your-host>/FlexHIIT-1.6.apk",
-  "downloadPage": "https://<your-host>/download.html",
+  "versionCode": 8,
+  "versionName": "1.7",
+  "apkUrl": "https://github.com/domige/flexhiit/releases/download/v1.7/FlexHIIT-1.7.apk",
+  "downloadPage": "https://github.com/domige/flexhiit/releases/latest",
   "sizeBytes": 7520111,
   "sha256": "<apk-sha-256-hex>",
   "notes": "Release notes shown in the update dialog.",
-  "publishedAt": "2026-12-24"
+  "publishedAt": "2026-12-27"
 }
 ```
 
+Each GitHub Release carries `FlexHIIT-<version>.apk` as a release asset; the
+manifest's `apkUrl` points at it and `downloadPage` points at the releases
+page. To publish a new version:
+
+1. Bump `versionCode` / `versionName` in `app/build.gradle`.
+2. Run `gradle assembleRelease` (needs `keystore.properties`, see
+   [Release signing](#release-signing)).
+3. Create a GitHub Release tagged `v<versionName>`, titled `FlexHIIT v<versionName>`,
+   and attach the APK renamed to `FlexHIIT-<versionName>.apk`.
+4. Update `update/flexhiit-version.json` with the new `versionCode`,
+   `versionName`, `apkUrl`, `sizeBytes`, `sha256`, `notes` and `publishedAt`,
+   then push to `main`.
+
+The app compares `versionCode` with the installed build, and the update dialog
+downloads and verifies the APK itself; it offers to open `downloadPage` (or
+`apkUrl` when no page is set) as a fallback.
+
 If you fork FlexHIIT, change `MANIFEST_URL` in `UpdateChecker.kt` to your own
-host and publish the APK plus this manifest at that location. The update
-dialog downloads and verifies the APK itself, and offers to open
-`downloadPage` (or `apkUrl` when no page is set) as a fallback.
+manifest (e.g. the raw file of your fork) and host the APK wherever you like —
+a plain static host or your own GitHub Releases both work.
 
 ---
 
@@ -301,7 +348,9 @@ Contributions are welcome. Please:
 1. Fork the repository and create a feature branch.
 2. Keep all user-facing text in string resources and provide translations for
    `zh`, `en` and `ja` where possible (all three files must keep identical
-   key sets).
+   key sets, except strings marked `translatable="false"` such as the
+   manifest-referenced foreground-service subtypes, which live only in the
+   default `values/strings.xml`).
 3. Write English code comments with `@author` tags for new modules.
 4. Make sure `gradle assembleDebug` succeeds before opening a pull request.
 
